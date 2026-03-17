@@ -1,0 +1,529 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Профиль пользователя — MigrantHub">
+    <title data-translate="page-title-profile">Профиль — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="profile-verification">
+                            <h4 data-translate="verification-status">Статус верификации</h4>
+                            <div class="verification-status verified">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="verification-phone">Телефон подтверждён</span>
+                            </div>
+                            <div class="verification-status pending">
+                                <i class="fas fa-clock"></i>
+                                <span data-translate="verification-documents">Документы на проверке</span>
+                            </div>
+                        </div>
+                        
+                        <div class="profile-completion">
+                            <h4 data-translate="profile-completion-title">Заполненность профиля</h4>
+                            <div class="progress-bar">
+                                <div class="progress-fill" style="width: 65%"></div>
+                            </div>
+                            <p class="progress-text">65% — <span data-translate="completion-text">Заполните все поля для верификации</span></p>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item active">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Profile Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-profile-title">Мой профиль</h1>
+                            <p data-translate="page-profile-subtitle">Управление личной информацией и документами</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-primary btn-sm" id="save-profile-btn">
+                                <i class="fas fa-save"></i>
+                                <span data-translate="btn-save">Сохранить</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Personal Information -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-user"></i>
+                                <span data-translate="section-personal-title">Личная информация</span>
+                            </h2>
+                        </div>
+                        
+                        <form id="profile-form" class="profile-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-lastname">Фамилия</label>
+                                    <span class="required">*</span>
+                                    <input type="text" class="form-input" id="last-name" value="Иванов" required>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-firstname">Имя</label>
+                                    <span class="required">*</span>
+                                    <input type="text" class="form-input" id="first-name" value="Иван" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-middlename">Отчество</label>
+                                    <input type="text" class="form-input" id="middle-name" value="">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-birthdate">Дата рождения</label>
+                                    <span class="required">*</span>
+                                    <input type="date" class="form-input" id="birth-date" value="1990-01-01" required>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-citizenship">Гражданство</label>
+                                    <span class="required">*</span>
+                                    <select class="form-input" id="citizenship" required>
+                                        <option value="uz">🇺🇿 Узбекистан</option>
+                                        <option value="tg">🇹🇯 Таджикистан</option>
+                                        <option value="kg">🇰🇬 Кыргызстан</option>
+                                        <option value="az">🇦🇿 Азербайджан</option>
+                                        <option value="mn">🇲🇳 Монголия</option>
+                                        <option value="kz">🇰🇿 Казахстан</option>
+                                        <option value="other" data-translate="option-other">Другое</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-gender">Пол</label>
+                                    <span class="required">*</span>
+                                    <select class="form-input" id="gender" required>
+                                        <option value="male" data-translate="gender-male">Мужской</option>
+                                        <option value="female" data-translate="gender-female">Женский</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-phone">Телефон</label>
+                                    <span class="required">*</span>
+                                    <input type="tel" class="form-input" id="phone" value="+7 (___) ___-__-__" readonly>
+                                    <small class="form-hint">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span data-translate="hint-verified">Подтверждён</span>
+                                    </small>
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-email">Email</label>
+                                    <input type="email" class="form-input" id="email" value="email@example.com">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-city">Город пребывания</label>
+                                <span class="required">*</span>
+                                <input type="text" class="form-input" id="city" value="Москва" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-bio">О себе</label>
+                                <textarea class="form-input" id="bio" rows="4" data-translate-placeholder="placeholder-bio" placeholder="Расскажите о себе, опыте работы, навыках..."></textarea>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Documents Section -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-file-contract"></i>
+                                <span data-translate="section-documents-title">Документы</span>
+                            </h2>
+                            <span class="section-badge" data-translate="badge-verification">Верификация</span>
+                        </div>
+                        
+                        <div class="documents-grid">
+                            <div class="document-card verified">
+                                <div class="document-icon">
+                                    <i class="fas fa-passport"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-passport-title">Паспорт</h4>
+                                    <p data-translate="doc-passport-desc">Основной документ удостоверяющий личность</p>
+                                    <span class="document-status status-success">
+                                        <i class="fas fa-check-circle"></i>
+                                        <span data-translate="status-verified">Проверен</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-outline" data-translate="btn-view">Просмотр</button>
+                                    <button class="btn btn-sm btn-outline" data-translate="btn-replace">Заменить</button>
+                                </div>
+                            </div>
+                            
+                            <div class="document-card pending">
+                                <div class="document-icon">
+                                    <i class="fas fa-id-card"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-migration-title">Миграционная карта</h4>
+                                    <p data-translate="doc-migration-desc">Документ о въезде в РФ</p>
+                                    <span class="document-status status-pending">
+                                        <i class="fas fa-clock"></i>
+                                        <span data-translate="status-pending">На проверке</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-outline" data-translate="btn-view">Просмотр</button>
+                                    <button class="btn btn-sm btn-outline" disabled data-translate="btn-replace">Заменить</button>
+                                </div>
+                            </div>
+                            
+                            <div class="document-card">
+                                <div class="document-icon">
+                                    <i class="fas fa-file-alt"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-patent-title">Патент на работу</h4>
+                                    <p data-translate="doc-patent-desc">Разрешение на трудовую деятельность</p>
+                                    <span class="document-status status-inactive">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span data-translate="status-not-uploaded">Не загружен</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-primary btn-upload" data-doc="patent" data-translate="btn-upload">Загрузить</button>
+                                </div>
+                            </div>
+                            
+                            <div class="document-card">
+                                <div class="document-icon">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-registration-title">Регистрация</h4>
+                                    <p data-translate="doc-registration-desc">Подтверждение места проживания</p>
+                                    <span class="document-status status-inactive">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span data-translate="status-not-uploaded">Не загружен</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-primary btn-upload" data-doc="registration" data-translate="btn-upload">Загрузить</button>
+                                </div>
+                            </div>
+                            
+                            <div class="document-card">
+                                <div class="document-icon">
+                                    <i class="fas fa-certificate"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-certificate-title">Сертификат о знании языка</h4>
+                                    <p data-translate="doc-certificate-desc">Подтверждение уровня русского языка</p>
+                                    <span class="document-status status-inactive">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span data-translate="status-not-uploaded">Не загружен</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-primary btn-upload" data-doc="certificate" data-translate="btn-upload">Загрузить</button>
+                                </div>
+                            </div>
+                            
+                            <div class="document-card">
+                                <div class="document-icon">
+                                    <i class="fas fa-user-md"></i>
+                                </div>
+                                <div class="document-info">
+                                    <h4 data-translate="doc-medical-title">Медицинская справка</h4>
+                                    <p data-translate="doc-medical-desc">Медицинское освидетельствование</p>
+                                    <span class="document-status status-inactive">
+                                        <i class="fas fa-times-circle"></i>
+                                        <span data-translate="status-not-uploaded">Не загружен</span>
+                                    </span>
+                                </div>
+                                <div class="document-actions">
+                                    <button class="btn btn-sm btn-primary btn-upload" data-doc="medical" data-translate="btn-upload">Загрузить</button>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="document-help">
+                            <i class="fas fa-info-circle"></i>
+                            <div class="help-content">
+                                <h4 data-translate="help-requirements-title">Требования к документам</h4>
+                                <ul>
+                                    <li data-translate="help-requirement-1">Формат: PDF, JPG, PNG</li>
+                                    <li data-translate="help-requirement-2">Максимальный размер: 5 МБ</li>
+                                    <li data-translate="help-requirement-3">Качество: чёткое, читаемое</li>
+                                    <li data-translate="help-requirement-4">Срок проверки: 1-3 рабочих дня</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Profile Stats -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-chart-line"></i>
+                                <span data-translate="section-stats-title">Статистика профиля</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="profile-stats-grid">
+                            <div class="stat-card">
+                                <div class="stat-icon stat-icon-blue">
+                                    <i class="fas fa-eye"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="stat-profile-views">0</span>
+                                    <span class="stat-label" data-translate="stat-profile-views">Просмотров профиля</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon stat-icon-green">
+                                    <i class="fas fa-briefcase"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="stat-job-applications">0</span>
+                                    <span class="stat-label" data-translate="stat-job-applications">Откликов на вакансии</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon stat-icon-purple">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="stat-housing-views">0</span>
+                                    <span class="stat-label" data-translate="stat-housing-views">Просмотров жилья</span>
+                                </div>
+                            </div>
+                            
+                            <div class="stat-card">
+                                <div class="stat-icon stat-icon-orange">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="stat-info">
+                                    <span class="stat-value" id="stat-rating">0.0</span>
+                                    <span class="stat-label" data-translate="stat-rating">Рейтинг</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Activity Timeline -->
+                    <div class="profile-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-history"></i>
+                                <span data-translate="section-activity-title">Активность аккаунта</span>
+                            </h2>
+                            <a href="#" class="view-all" data-translate="view-all-history">
+                                Вся история <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="activity-timeline">
+                            <div class="timeline-item">
+                                <div class="timeline-dot">
+                                    <i class="fas fa-user-plus"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4 data-translate="activity-account-created">Аккаунт создан</h4>
+                                    <p data-translate="activity-account-created-desc">Регистрация в MigrantHub</p>
+                                    <span class="timeline-date" data-translate="activity-today">Сегодня, 10:30</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot">
+                                    <i class="fas fa-phone-check"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4 data-translate="activity-phone-verified">Телефон подтверждён</h4>
+                                    <p data-translate="activity-phone-verified-desc">Верификация по SMS</p>
+                                    <span class="timeline-date" data-translate="activity-today">Сегодня, 10:32</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot">
+                                    <i class="fas fa-file-upload"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4 data-translate="activity-documents-uploaded">Документы загружены</h4>
+                                    <p data-translate="activity-documents-uploaded-desc">Паспорт и миграционная карта отправлены на проверку</p>
+                                    <span class="timeline-date" data-translate="activity-today">Сегодня, 11:15</span>
+                                </div>
+                            </div>
+                            
+                            <div class="timeline-item">
+                                <div class="timeline-dot">
+                                    <i class="fas fa-user-edit"></i>
+                                </div>
+                                <div class="timeline-content">
+                                    <h4 data-translate="activity-profile-updated">Профиль обновлён</h4>
+                                    <p data-translate="activity-profile-updated-desc">Изменены личные данные</p>
+                                    <span class="timeline-date" data-translate="activity-today">Сегодня, 12:00</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- File Upload Modal -->
+    <div class="modal" id="upload-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-upload"></i>
+                </div>
+                <h2 data-translate="modal-upload-title">Загрузка документа</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label" data-translate="label-document-type">Тип документа</label>
+                    <select class="form-input" id="document-type">
+                        <option value="passport" data-translate="doc-passport-title">Паспорт</option>
+                        <option value="migration" data-translate="doc-migration-title">Миграционная карта</option>
+                        <option value="patent" data-translate="doc-patent-title">Патент на работу</option>
+                        <option value="registration" data-translate="doc-registration-title">Регистрация</option>
+                        <option value="certificate" data-translate="doc-certificate-title">Сертификат о знании языка</option>
+                        <option value="medical" data-translate="doc-medical-title">Медицинская справка</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="label-upload-file">Загрузить файл</label>
+                    <div class="file-upload">
+                        <input type="file" id="document-file" accept=".pdf,.jpg,.jpeg,.png" hidden>
+                        <label for="document-file" class="file-upload-label">
+                            <i class="fas fa-cloud-upload-alt"></i>
+                            <span data-translate="upload-select-file">Выберите файл или перетащите сюда</span>
+                            <small data-translate="upload-file-formats">PDF, JPG, PNG до 5 МБ</small>
+                        </label>
+                        <div class="file-info" id="file-info"></div>
+                    </div>
+                </div>
+                
+                <div class="payment-security">
+                    <i class="fas fa-shield-check"></i>
+                    <span data-translate="upload-security-text">Документы защищены и используются только для верификации</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-primary btn-full" id="modal-confirm">
+                    <i class="fas fa-upload"></i>
+                    <span data-translate="btn-upload-confirm">Загрузить</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+</html>

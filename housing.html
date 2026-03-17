@@ -1,0 +1,658 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Поиск жилья — MigrantHub">
+    <title data-translate="page-title-housing">Поиск жилья — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link active" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar Filters -->
+                <aside class="dashboard-sidebar">
+                    <div class="filter-card">
+                        <h3 class="filter-title">
+                            <i class="fas fa-filter"></i>
+                            <span data-translate="filter-title">Фильтры</span>
+                        </h3>
+                        
+                        <form id="housing-filters" class="filter-form">
+                            <!-- Search -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-search">Поиск</label>
+                                <div class="search-wrapper">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" class="form-input" data-translate-placeholder="placeholder-housing-search" placeholder="Район или метро">
+                                </div>
+                            </div>
+                            
+                            <!-- Location -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-city">Город</label>
+                                <select class="form-input" id="filter-city">
+                                    <option value="" data-translate="option-all-cities">Все города</option>
+                                    <option value="moscow" data-translate="option-moscow">Москва</option>
+                                    <option value="spb" data-translate="option-spb">Санкт-Петербург</option>
+                                    <option value="kazan" data-translate="option-kazan">Казань</option>
+                                    <option value="ekb" data-translate="option-ekb">Екатеринбург</option>
+                                    <option value="novosib" data-translate="option-novosib">Новосибирск</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Housing Type -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-housing-type">Тип жилья</label>
+                                <select class="form-input" id="filter-type">
+                                    <option value="" data-translate="option-any-type">Любой тип</option>
+                                    <option value="room" data-translate="option-room">Комната</option>
+                                    <option value="apartment" data-translate="option-apartment">Квартира</option>
+                                    <option value="hostel" data-translate="option-hostel">Хостел</option>
+                                    <option value="dormitory" data-translate="option-dormitory">Общежитие</option>
+                                    <option value="bed" data-translate="option-bed">Койко-место</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Price -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-price">Цена в месяц</label>
+                                <div class="price-range">
+                                    <input type="number" class="form-input" data-translate-placeholder="placeholder-from" placeholder="От" id="price-from">
+                                    <input type="number" class="form-input" data-translate-placeholder="placeholder-to" placeholder="До" id="price-to">
+                                </div>
+                            </div>
+                            
+                            <!-- Rooms -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-roommates">Количество соседей</label>
+                                <select class="form-input" id="filter-roommates">
+                                    <option value="" data-translate="option-any">Любое</option>
+                                    <option value="1" data-translate="option-1-roommate">1 сосед</option>
+                                    <option value="2" data-translate="option-2-roommates">2 соседа</option>
+                                    <option value="3" data-translate="option-3-roommates">3 соседа</option>
+                                    <option value="4+" data-translate="option-4-plus-roommates">4+ соседей</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Amenities -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-amenities">Удобства</label>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="wifi">
+                                        <span data-translate="amenity-wifi">📶 Wi-Fi</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="kitchen">
+                                        <span data-translate="amenity-kitchen">🍳 Кухня</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="shower">
+                                        <span data-translate="amenity-shower">🚿 Душ/Ванна</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="washing">
+                                        <span data-translate="amenity-washing">🧺 Стиральная машина</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="metro">
+                                        <span data-translate="amenity-metro">🚇 Метро рядом</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="amenity" value="verified">
+                                        <span data-translate="amenity-verified">✅ Проверено</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Buttons -->
+                            <div class="filter-actions">
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    <i class="fas fa-search"></i>
+                                    <span data-translate="btn-apply-filters">Применить</span>
+                                </button>
+                                <button type="reset" class="btn btn-outline btn-full">
+                                    <i class="fas fa-undo"></i>
+                                    <span data-translate="btn-reset">Сбросить</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge">Premium</div>
+                        <h4 data-translate="promo-housing-title">VIP-доступ к жилью</h4>
+                        <p data-translate="promo-housing-desc">Первыми смотрите новые объявления</p>
+                        <div class="promo-price">399 ₽/мес</div>
+                        <a href="payments.html" class="btn btn-primary btn-sm btn-full" data-translate="btn-connect">Подключить</a>
+                    </div>
+                </aside>
+
+                <!-- Housing Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-housing-title">Поиск жилья</h1>
+                            <p data-translate="page-housing-subtitle">Верифицированные арендодатели</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid" aria-label="Вид сетка">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="view-btn" data-view="list" aria-label="Вид список">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                            <select class="sort-select" id="sort-housing">
+                                <option value="newest" data-translate="sort-newest">Сначала новые</option>
+                                <option value="price-low" data-translate="sort-price-low">Сначала дешёвые</option>
+                                <option value="price-high" data-translate="sort-price-high">Сначала дорогие</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="jobs-stats">
+                        <span class="jobs-count">
+                            <span data-translate="found-housing">Найдено</span>
+                            <strong id="housing-count">84</strong>
+                            <span data-translate="options">варианта</span>
+                        </span>
+                        <div class="jobs-filters-active" id="active-filters">
+                            <!-- Active filters will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Housing Grid -->
+                    <div class="housing-grid" id="housing-container">
+                        <!-- Housing Card 1 -->
+                        <div class="housing-card verified">
+                            <div class="housing-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-5">5 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-1-title">Комната в 3-к квартире</h3>
+                                    <span class="housing-price" data-translate="housing-1-price">15 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-1-location">Москва, м. Таганская</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-1-roommates">2 соседа</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="amenity-shower-short">Душ</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-1-desc">Уютная комната для одного человека. Все удобства рядом. Метро 5 минут пешком.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👨</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-1-name">Александр</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-1-rating">4.9 (18 отзывов)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-1-date">Опубликовано: 2 часа назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Housing Card 2 -->
+                        <div class="housing-card verified">
+                            <div class="housing-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-8">8 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-2-title">Место в общежитии</h3>
+                                    <span class="housing-price" data-translate="housing-2-price">8 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-2-location">Москва, м. ВДНХ</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-2-roommates">4 соседа</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="amenity-shower-short">Душ</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-2-desc">Чистое общежитие для рабочих. Метро рядом. Есть всё необходимое для проживания.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👩</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-2-name">Елена</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-2-rating">4.7 (32 отзыва)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-2-date">Опубликовано: 5 часов назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Housing Card 3 -->
+                        <div class="housing-card verified">
+                            <div class="housing-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-12">12 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-3-title">Квартира для бригады</h3>
+                                    <span class="housing-price" data-translate="housing-3-price">40 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-3-location">Санкт-Петербург, м. Кировская</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-3-roommates">до 6 человек</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="housing-3-bathrooms">2 санузла</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-3-desc">Просторная квартира для рабочей бригады. Все удобства. Документы оформляем.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👨</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-3-name">Дмитрий</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-3-rating">4.8 (45 отзывов)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-3-date">Опубликовано: 1 день назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Housing Card 4 -->
+                        <div class="housing-card">
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-bed"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-4">4 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-4-title">Койко-место в хостеле</h3>
+                                    <span class="housing-price" data-translate="housing-4-price">5 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-4-location">Москва, м. Курская</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-4-roommates">8 соседей</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="amenity-shower-short">Душ</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-4-desc">Бюджетный вариант для старта. Центр города. Все коммуникации.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👩</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-4-name">Мария</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-4-rating">4.5 (23 отзыва)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-4-date">Опубликовано: 2 дня назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Housing Card 5 -->
+                        <div class="housing-card verified">
+                            <div class="housing-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-home"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-6">6 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-5-title">Комната в 2-к квартире</h3>
+                                    <span class="housing-price" data-translate="housing-5-price">18 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-5-location">Казань, м. Кремлёвская</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-5-roommates">1 сосед</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="amenity-bath-short">Ванна</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-5-desc">Светлая комната в центре. Тихие соседи. Можно с животными.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👨</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-5-name">Рустам</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-5-rating">5.0 (12 отзывов)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-5-date">Опубликовано: 3 дня назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Housing Card 6 -->
+                        <div class="housing-card verified">
+                            <div class="housing-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="housing-image">
+                                <div class="housing-image-placeholder">
+                                    <i class="fas fa-building"></i>
+                                </div>
+                                <div class="housing-image-count">
+                                    <i class="fas fa-images"></i>
+                                    <span data-translate="photos-count-10">10 фото</span>
+                                </div>
+                            </div>
+                            <div class="housing-info">
+                                <div class="housing-header">
+                                    <h3 class="housing-title" data-translate="housing-6-title">Студия для одного</h3>
+                                    <span class="housing-price" data-translate="housing-6-price">25 000 ₽/мес</span>
+                                </div>
+                                <div class="housing-location">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="housing-6-location">Екатеринбург, м. Площадь 1905 года</span>
+                                </div>
+                                <div class="housing-features">
+                                    <span class="feature-tag">
+                                        <i class="fas fa-user"></i>
+                                        <span data-translate="housing-6-roommates">Без соседей</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-wifi"></i>
+                                        <span data-translate="amenity-wifi-short">Wi-Fi</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-shower"></i>
+                                        <span data-translate="amenity-bathroom-short">Санузел</span>
+                                    </span>
+                                    <span class="feature-tag">
+                                        <i class="fas fa-utensils"></i>
+                                        <span data-translate="amenity-kitchen-short">Кухня</span>
+                                    </span>
+                                </div>
+                                <p class="housing-description" data-translate="housing-6-desc">Отдельная студия. Идеально для одного человека. Все включено.</p>
+                                <div class="housing-landlord">
+                                    <div class="landlord-avatar">👩</div>
+                                    <div class="landlord-info">
+                                        <span class="landlord-name" data-translate="landlord-6-name">Ольга</span>
+                                        <span class="landlord-rating">
+                                            <i class="fas fa-star"></i>
+                                            <span data-translate="housing-6-rating">4.9 (28 отзывов)</span>
+                                        </span>
+                                    </div>
+                                </div>
+                                <div class="housing-footer">
+                                    <span class="housing-date" data-translate="housing-6-date">Опубликовано: 4 дня назад</span>
+                                    <div class="housing-actions">
+                                        <button class="btn btn-primary btn-sm btn-contact">
+                                            <i class="fas fa-phone"></i>
+                                            <span data-translate="btn-contact">Связаться</span>
+                                        </button>
+                                        <button class="btn btn-outline btn-sm btn-save">
+                                            <i class="fas fa-heart"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn">
+                            <i class="fas fa-chevron-left"></i>
+                            <span data-translate="btn-back">Назад</span>
+                        </button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">...</button>
+                        <button class="page-btn">8</button>
+                        <button class="page-btn">
+                            <span data-translate="btn-forward">Вперёд</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/housing.js"></script>
+</body>
+</html>

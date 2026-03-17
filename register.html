@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title data-translate="page-title-register">Регистрация — MigrantHub</title>
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="auth-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="index.html" class="nav-link" data-translate="nav-home">Главная</a>
+                <a href="login.html" class="nav-link" data-translate="nav-login">Войти</a>
+            </nav>
+            
+            <div class="header-actions">
+                <select class="language-selector" id="language-selector">
+                    <option value="ru">RU</option>
+                    <option value="uz">UZ</option>
+                    <option value="tg">TG</option>
+                    <option value="en">EN</option>
+                    <option value="kg">KG</option>
+                </select>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="auth-main">
+        <div class="auth-background"></div>
+        
+        <div class="container">
+            <div class="auth-container">
+                <div class="auth-card">
+                    <div class="auth-header">
+                        <div class="auth-logo">
+                            <div class="logo-icon">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                        </div>
+                        <h1 class="auth-title" data-translate="register-title">Регистрация</h1>
+                        <p class="auth-subtitle" data-translate="register-subtitle">Создайте аккаунт за 2 минуты</p>
+                    </div>
+                    
+                    <form id="register-form" class="auth-form">
+                        <div class="form-group">
+                            <label for="reg-phone" class="form-label">
+                                <i class="fas fa-phone"></i>
+                                <span data-translate="label-phone">Телефон</span>
+                                <span class="required">*</span>
+                            </label>
+                            <input 
+                                type="tel" 
+                                id="reg-phone" 
+                                name="phone" 
+                                class="form-input" 
+                                data-translate-placeholder="placeholder-phone"
+                                placeholder="+7 (___) ___-__-__"
+                                required
+                            >
+                            <small class="form-hint" data-translate="hint-phone">
+                                <i class="fas fa-info-circle"></i>
+                                Мы отправим код подтверждения
+                            </small>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-email" class="form-label">
+                                <i class="fas fa-envelope"></i>
+                                <span data-translate="label-email">Email</span>
+                            </label>
+                            <input 
+                                type="email" 
+                                id="reg-email" 
+                                name="email" 
+                                class="form-input" 
+                                data-translate-placeholder="placeholder-email"
+                                placeholder="example@mail.ru"
+                            >
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-password" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                <span data-translate="label-password">Пароль</span>
+                                <span class="required">*</span>
+                            </label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="reg-password" 
+                                    name="password" 
+                                    class="form-input" 
+                                    data-translate-placeholder="placeholder-password"
+                                    placeholder="Минимум 8 символов"
+                                    minlength="8"
+                                    required
+                                >
+                                <button type="button" class="password-toggle" id="password-toggle" aria-label="Показать пароль">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                            </div>
+                            <div class="password-strength" id="password-strength">
+                                <div class="strength-bar">
+                                    <div class="strength-bar-fill"></div>
+                                </div>
+                                <span class="strength-text" data-translate="password-strength">Сложность пароля</span>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-password-confirm" class="form-label">
+                                <i class="fas fa-lock"></i>
+                                <span data-translate="label-password-confirm">Подтвердите пароль</span>
+                                <span class="required">*</span>
+                            </label>
+                            <div class="password-wrapper">
+                                <input 
+                                    type="password" 
+                                    id="reg-password-confirm" 
+                                    name="password_confirm" 
+                                    class="form-input" 
+                                    data-translate-placeholder="placeholder-password-confirm"
+                                    placeholder="Повторите пароль"
+                                    required
+                                >
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label class="form-label">
+                                <i class="fas fa-user-tag"></i>
+                                <span data-translate="label-role">Кто вы?</span>
+                                <span class="required">*</span>
+                            </label>
+                            <div class="role-selector">
+                                <label class="role-card">
+                                    <input type="radio" name="role" value="migrant" checked>
+                                    <div class="role-icon">👤</div>
+                                    <div class="role-title" data-translate="role-migrant">Мигрант</div>
+                                    <div class="role-desc" data-translate="role-migrant-desc">Поиск работы и жилья</div>
+                                </label>
+                                <label class="role-card">
+                                    <input type="radio" name="role" value="employer">
+                                    <div class="role-icon">🏢</div>
+                                    <div class="role-title" data-translate="role-employer">Работодатель</div>
+                                    <div class="role-desc" data-translate="role-employer-desc">Поиск сотрудников</div>
+                                </label>
+                                <label class="role-card">
+                                    <input type="radio" name="role" value="landlord">
+                                    <div class="role-icon">🏠</div>
+                                    <div class="role-title" data-translate="role-landlord">Арендодатель</div>
+                                    <div class="role-desc" data-translate="role-landlord-desc">Сдача жилья</div>
+                                </label>
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-country" class="form-label">
+                                <i class="fas fa-flag"></i>
+                                <span data-translate="label-country">Гражданство</span>
+                                <span class="required">*</span>
+                            </label>
+                            <select id="reg-country" name="country" class="form-input" required>
+                                <option value="" data-translate="option-select-country">Выберите страну</option>
+                                <option value="uz">🇺🇿 Узбекистан</option>
+                                <option value="tg">🇹🇯 Таджикистан</option>
+                                <option value="kg">🇰🇬 Кыргызстан</option>
+                                <option value="az">🇦🇿 Азербайджан</option>
+                                <option value="mn">🇲🇳 Монголия</option>
+                                <option value="kz">🇰🇿 Казахстан</option>
+                                <option value="other" data-translate="option-other">Другое</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="reg-city" class="form-label">
+                                <i class="fas fa-city"></i>
+                                <span data-translate="label-city">Город пребывания</span>
+                            </label>
+                            <input 
+                                type="text" 
+                                id="reg-city" 
+                                name="city" 
+                                class="form-input" 
+                                data-translate-placeholder="placeholder-city"
+                                placeholder="Москва, СПб и т.д."
+                            >
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree-terms" name="agree_terms" required>
+                                <span>
+                                    <span data-translate="text-agree-1">Согласен с</span>
+                                    <a href="#" class="link" data-translate="link-offer">офертой</a>
+                                    <span data-translate="text-agree-2">и</span>
+                                    <a href="#" class="link" data-translate="link-privacy">политикой конфиденциальности</span>
+                                </span>
+                                <span class="required">*</span>
+                            </label>
+                        </div>
+                        
+                        <div class="form-group checkbox-group">
+                            <label class="checkbox-label">
+                                <input type="checkbox" id="agree-newsletter" name="agree_newsletter">
+                                <span data-translate="text-newsletter">Получать новости и полезные материалы</span>
+                            </label>
+                        </div>
+                        
+                        <button type="submit" class="btn btn-primary btn-full btn-lg">
+                            <i class="fas fa-user-plus"></i>
+                            <span data-translate="btn-register">Зарегистрироваться</span>
+                        </button>
+                    </form>
+                    
+                    <div class="auth-divider">
+                        <span data-translate="divider-or">или</span>
+                    </div>
+                    
+                    <div class="social-login">
+                        <button type="button" class="social-btn social-vk">
+                            <i class="fab fa-vk"></i>
+                            <span>VK</span>
+                        </button>
+                        <button type="button" class="social-btn social-telegram">
+                            <i class="fab fa-telegram"></i>
+                            <span data-translate="social-telegram">Telegram</span>
+                        </button>
+                        <button type="button" class="social-btn social-google">
+                            <i class="fab fa-google"></i>
+                            <span>Google</span>
+                        </button>
+                    </div>
+                    
+                    <div class="auth-footer">
+                        <p>
+                            <span data-translate="text-have-account">Уже есть аккаунт?</span>
+                            <a href="login.html" class="auth-link" data-translate="link-login">Войти</a>
+                        </p>
+                    </div>
+                    
+                    <div id="register-message" class="message"></div>
+                </div>
+                
+                <div class="auth-info">
+                    <h2 data-translate="advantages-title">Почему MigrantHub?</h2>
+                    <ul class="auth-features">
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-translate="advantage-1">Бесплатная базовая версия</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-translate="advantage-2">Поддержка на 10+ языках</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-translate="advantage-3">Проверенные работодатели</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-translate="advantage-4">Юридическая защита</span>
+                        </li>
+                        <li>
+                            <i class="fas fa-check-circle"></i>
+                            <span data-translate="advantage-5">Безопасные сделки</span>
+                        </li>
+                    </ul>
+                    
+                    <div class="auth-trust">
+                        <div class="trust-badge">
+                            <i class="fas fa-shield-check"></i>
+                            <span data-translate="trust-users">5.7M+ пользователей</span>
+                        </div>
+                        <div class="trust-badge">
+                            <i class="fas fa-star"></i>
+                            <span data-translate="trust-rating">4.9 рейтинг</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer auth-footer-fixed">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+                <div class="footer-legal">
+                    <a href="#" data-translate="link-privacy">Политика конфиденциальности</a>
+                    <a href="#" data-translate="link-offer">Оферта</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+</body>
+</html>

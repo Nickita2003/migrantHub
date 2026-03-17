@@ -1,0 +1,519 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Курсы русского языка — MigrantHub">
+    <title data-translate="page-title-courses">Курсы русского языка — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link active" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-courses">0</span>
+                                <span class="stat-label" data-translate="stat-courses">Курсов</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-progress">0%</span>
+                                <span class="stat-label" data-translate="stat-progress">Прогресс</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="courses.html" class="nav-item active">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span data-translate="nav-courses">Курсы</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge-free">Бесплатно</div>
+                        <h4 data-translate="promo-courses-title">Курс A1</h4>
+                        <p data-translate="promo-courses-desc">Базовый уровень русского языка</p>
+                        <a href="#course-a1" class="btn btn-primary btn-sm btn-full" data-translate="btn-start-course">Начать</a>
+                    </div>
+                </aside>
+
+                <!-- Courses Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-courses-title">Курсы русского языка</h1>
+                            <p data-translate="page-courses-subtitle">Онлайн-обучение от A1 до B2 с сертификатом</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <select class="sort-select" id="level-filter">
+                                <option value="all" data-translate="filter-all-levels">Все уровни</option>
+                                <option value="a1" data-translate="level-a1">A1 - Начальный</option>
+                                <option value="a2" data-translate="level-a2">A2 - Элементарный</option>
+                                <option value="b1" data-translate="level-b1">B1 - Средний</option>
+                                <option value="b2" data-translate="level-b2">B2 - Продвинутый</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Progress Overview -->
+                    <div class="courses-progress">
+                        <div class="progress-card">
+                            <div class="progress-icon">
+                                <i class="fas fa-book-open"></i>
+                            </div>
+                            <div class="progress-info">
+                                <h3 data-translate="progress-active-courses">Активные курсы</h3>
+                                <p data-translate="progress-no-courses">Вы ещё не записаны на курсы</p>
+                            </div>
+                            <a href="#courses-list" class="btn btn-primary btn-sm" data-translate="btn-choose-course">Выбрать курс</a>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <div class="progress-info">
+                                <h3 data-translate="progress-certificates">Сертификаты</h3>
+                                <p data-translate="progress-no-certificates">0 полученных сертификатов</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm" data-translate="btn-details">Подробнее</button>
+                        </div>
+                        <div class="progress-card">
+                            <div class="progress-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="progress-info">
+                                <h3 data-translate="progress-hours">Часов обучения</h3>
+                                <p data-translate="progress-no-hours">0 часов пройдено</p>
+                            </div>
+                            <button class="btn btn-outline btn-sm" data-translate="btn-statistics">Статистика</button>
+                        </div>
+                    </div>
+
+                    <!-- Language Levels -->
+                    <div class="section-header">
+                        <h2 data-translate="levels-title">Уровни владения языком</h2>
+                        <p data-translate="levels-subtitle">Выберите подходящий уровень для начала обучения</p>
+                    </div>
+                    
+                    <div class="level-cards" id="courses-list">
+                        <!-- A1 Level -->
+                        <div class="level-card" id="course-a1">
+                            <div class="level-badge">A1</div>
+                            <div class="level-header">
+                                <h3 class="level-title" data-translate="level-a1-title">Начальный уровень</h3>
+                                <span class="level-price" data-translate="level-a1-price">Бесплатно</span>
+                            </div>
+                            <p class="level-description" data-translate="level-a1-desc">Базовые фразы, алфавит, простые диалоги для повседневного общения</p>
+                            <div class="level-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-video"></i>
+                                    <span data-translate="level-a1-lessons">20 уроков</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="level-a1-hours">40 часов</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span data-translate="level-a1-format">Группа</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <span data-translate="level-a1-certificate">Сертификат</span>
+                                </div>
+                            </div>
+                            <ul class="level-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a1-curriculum-1">Алфавит и произношение</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a1-curriculum-2">Базовые фразы приветствия</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a1-curriculum-3">Числа и время</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a1-curriculum-4">Простые диалоги</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a1-curriculum-5">Аудио упражнения</span></li>
+                            </ul>
+                            <div class="level-footer">
+                                <button class="btn btn-primary btn-full btn-enroll" data-level="a1" data-price="0">
+                                    <i class="fas fa-play"></i>
+                                    <span data-translate="btn-start-learning">Начать обучение</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- A2 Level -->
+                        <div class="level-card popular" id="course-a2">
+                            <div class="level-badge-popular" data-translate="badge-popular">Популярный</div>
+                            <div class="level-badge">A2</div>
+                            <div class="level-header">
+                                <h3 class="level-title" data-translate="level-a2-title">Элементарный уровень</h3>
+                                <span class="level-price" data-translate="level-a2-price">4 990 ₽</span>
+                            </div>
+                            <p class="level-description" data-translate="level-a2-desc">Повседневное общение, грамматика, чтение простых текстов</p>
+                            <div class="level-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-video"></i>
+                                    <span data-translate="level-a2-lessons">40 уроков</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="level-a2-hours">80 часов</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span data-translate="level-a2-format">Группа</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <span data-translate="level-a2-certificate">Сертификат</span>
+                                </div>
+                            </div>
+                            <ul class="level-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a2-curriculum-1">Разговорная практика</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a2-curriculum-2">Грамматика A2</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a2-curriculum-3">Чтение текстов</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a2-curriculum-4">Письменные задания</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-a2-curriculum-5">Официальный сертификат</span></li>
+                            </ul>
+                            <div class="level-footer">
+                                <button class="btn btn-primary btn-full btn-enroll" data-level="a2" data-price="4990">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span data-translate="btn-buy-course">Купить курс</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- B1 Level -->
+                        <div class="level-card" id="course-b1">
+                            <div class="level-badge">B1</div>
+                            <div class="level-header">
+                                <h3 class="level-title" data-translate="level-b1-title">Средний уровень</h3>
+                                <span class="level-price" data-translate="level-b1-price">7 990 ₽</span>
+                            </div>
+                            <p class="level-description" data-translate="level-b1-desc">Свободное общение, работа, документы, понимание СМИ</p>
+                            <div class="level-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-video"></i>
+                                    <span data-translate="level-b1-lessons">60 уроков</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="level-b1-hours">120 часов</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span data-translate="level-b1-format">Группа</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <span data-translate="level-b1-certificate">Сертификат</span>
+                                </div>
+                            </div>
+                            <ul class="level-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b1-curriculum-1">Деловое общение</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b1-curriculum-2">Грамматика B1</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b1-curriculum-3">Видео уроки</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b1-curriculum-4">Работа с документами</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b1-curriculum-5">Сертификат образца</span></li>
+                            </ul>
+                            <div class="level-footer">
+                                <button class="btn btn-outline btn-full btn-enroll" data-level="b1" data-price="7990">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span data-translate="btn-buy-course">Купить курс</span>
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- B2 Level -->
+                        <div class="level-card" id="course-b2">
+                            <div class="level-badge">B2</div>
+                            <div class="level-header">
+                                <h3 class="level-title" data-translate="level-b2-title">Продвинутый уровень</h3>
+                                <span class="level-price" data-translate="level-b2-price">12 990 ₽</span>
+                            </div>
+                            <p class="level-description" data-translate="level-b2-desc">Профессиональный русский, экзамены, свободное владение</p>
+                            <div class="level-details">
+                                <div class="detail-item">
+                                    <i class="fas fa-video"></i>
+                                    <span data-translate="level-b2-lessons">80 уроков</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="level-b2-hours">160 часов</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-users"></i>
+                                    <span data-translate="level-b2-format">Индивидуально</span>
+                                </div>
+                                <div class="detail-item">
+                                    <i class="fas fa-certificate"></i>
+                                    <span data-translate="level-b2-certificate">Гос. сертификат</span>
+                                </div>
+                            </div>
+                            <ul class="level-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b2-curriculum-1">Подготовка к экзамену</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b2-curriculum-2">Профессиональная лексика</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b2-curriculum-3">Индивидуальная работа</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b2-curriculum-4">Пробные тесты</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="level-b2-curriculum-5">Официальный сертификат</span></li>
+                            </ul>
+                            <div class="level-footer">
+                                <button class="btn btn-outline btn-full btn-enroll" data-level="b2" data-price="12990">
+                                    <i class="fas fa-shopping-cart"></i>
+                                    <span data-translate="btn-buy-course">Купить курс</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Exam Preparation -->
+                    <div class="section-header">
+                        <h2 data-translate="exam-prep-title">Подготовка к экзаменам</h2>
+                        <p data-translate="exam-prep-subtitle">Специализированные курсы для сдачи экзаменов</p>
+                    </div>
+                    
+                    <div class="exam-cards">
+                        <div class="exam-card">
+                            <div class="exam-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3 class="exam-title" data-translate="exam-patent-title">Экзамен на патент</h3>
+                            <p class="exam-description" data-translate="exam-patent-desc">Комплексный экзамен для получения патента на работу</p>
+                            <ul class="exam-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-patent-1">Русский язык</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-patent-2">История России</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-patent-3">Законодательство РФ</span></li>
+                            </ul>
+                            <div class="exam-price" data-translate="exam-patent-price">3 990 ₽</div>
+                            <button class="btn btn-primary btn-full btn-enroll-exam" data-exam="patent" data-price="3990">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span data-translate="btn-enroll">Записаться</span>
+                            </button>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <div class="exam-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <h3 class="exam-title" data-translate="exam-rvp-title">Экзамен на РВП</h3>
+                            <p class="exam-description" data-translate="exam-rvp-desc">Подготовка к экзамену на разрешение на временное проживание</p>
+                            <ul class="exam-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-rvp-1">Полный курс</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-rvp-2">Пробные тесты</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-rvp-3">Консультации</span></li>
+                            </ul>
+                            <div class="exam-price" data-translate="exam-rvp-price">5 990 ₽</div>
+                            <button class="btn btn-primary btn-full btn-enroll-exam" data-exam="rvp" data-price="5990">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span data-translate="btn-enroll">Записаться</span>
+                            </button>
+                        </div>
+                        
+                        <div class="exam-card">
+                            <div class="exam-icon">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <h3 class="exam-title" data-translate="exam-vnzh-title">Экзамен на ВНЖ</h3>
+                            <p class="exam-description" data-translate="exam-vnzh-desc">Подготовка к экзамену на вид на жительство</p>
+                            <ul class="exam-curriculum">
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-vnzh-1">Углублённый курс</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-vnzh-2">Индивидуальная работа</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="exam-vnzh-3">Гарантия сдачи</span></li>
+                            </ul>
+                            <div class="exam-price" data-translate="exam-vnzh-price">8 990 ₽</div>
+                            <button class="btn btn-primary btn-full btn-enroll-exam" data-exam="vnzh" data-price="8990">
+                                <i class="fas fa-clipboard-check"></i>
+                                <span data-translate="btn-enroll">Записаться</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Learning Features -->
+                    <div class="section-header">
+                        <h2 data-translate="features-title">Преимущества обучения</h2>
+                        <p data-translate="features-subtitle">Почему выбирают курсы MigrantHub</p>
+                    </div>
+                    
+                    <div class="features-grid courses-features">
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="fas fa-laptop"></i>
+                            </div>
+                            <h3 class="feature-title" data-translate="feature-online-title">Онлайн формат</h3>
+                            <p class="feature-description" data-translate="feature-online-desc">Учитесь в любое время с любого устройства</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="fas fa-chalkboard-teacher"></i>
+                            </div>
+                            <h3 class="feature-title" data-translate="feature-teachers-title">Опытные преподаватели</h3>
+                            <p class="feature-description" data-translate="feature-teachers-desc">Сертифицированные преподаватели РКИ</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <h3 class="feature-title" data-translate="feature-mobile-title">Мобильное приложение</h3>
+                            <p class="feature-description" data-translate="feature-mobile-desc">Удобное обучение со смартфона</p>
+                        </div>
+                        
+                        <div class="feature-card">
+                            <div class="feature-icon-wrapper">
+                                <i class="fas fa-certificate"></i>
+                            </div>
+                            <h3 class="feature-title" data-translate="feature-certificate-title">Официальный сертификат</h3>
+                            <p class="feature-description" data-translate="feature-certificate-desc">Документ подтверждает уровень языка</p>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Enrollment Modal -->
+    <div class="modal" id="enrollment-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <h2 data-translate="modal-enroll-title">Запись на курс</h2>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span data-translate="summary-course">Курс:</span>
+                        <span id="modal-course-name">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-translate="summary-level">Уровень:</span>
+                        <span id="modal-course-level">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-translate="summary-price">Стоимость:</span>
+                        <span id="modal-course-amount" class="summary-amount">0 ₽</span>
+                    </div>
+                </div>
+                
+                <form class="enrollment-form">
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-name">Ваше имя</label>
+                        <input type="text" class="form-input" data-translate-placeholder="placeholder-name" placeholder="Иван Иванов" id="student-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-email">Email</label>
+                        <input type="email" class="form-input" data-translate-placeholder="placeholder-email" placeholder="email@example.com" id="student-email">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-phone">Телефон</label>
+                        <input type="tel" class="form-input" data-translate-placeholder="placeholder-phone" placeholder="+7 (___) ___-__-__" id="student-phone">
+                    </div>
+                </form>
+                
+                <div class="payment-security">
+                    <i class="fas fa-shield-check"></i>
+                    <span data-translate="security-text">Доступ к курсу откроется после оплаты</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-primary btn-full" id="modal-confirm">
+                    <i class="fas fa-lock"></i>
+                    <span data-translate="btn-pay-start">Оплатить и начать</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/courses.js"></script>
+</body>
+</html>

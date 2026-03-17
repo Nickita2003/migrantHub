@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Настройки аккаунта — MigrantHub">
+    <title data-translate="page-title-settings">Настройки — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item active">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Settings Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-settings-title">Настройки</h1>
+                            <p data-translate="page-settings-subtitle">Управление аккаунтом и предпочтениями</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-primary btn-sm" id="save-settings-btn">
+                                <i class="fas fa-save"></i>
+                                <span data-translate="btn-save-all">Сохранить всё</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Account Settings -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-user-shield"></i>
+                                <span data-translate="section-account-title">Аккаунт и безопасность</span>
+                            </h2>
+                        </div>
+                        
+                        <form id="account-settings-form" class="settings-form">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-current-password">Текущий пароль</label>
+                                    <input type="password" class="form-input" id="current-password" data-translate-placeholder="placeholder-current-password" placeholder="••••••••">
+                                </div>
+                                <div class="form-group">
+                                    <label class="form-label" data-translate="label-new-password">Новый пароль</label>
+                                    <input type="password" class="form-input" id="new-password" data-translate-placeholder="placeholder-new-password" placeholder="••••••••">
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-confirm-password">Подтвердите новый пароль</label>
+                                <input type="password" class="form-input" id="confirm-password" data-translate-placeholder="placeholder-confirm-password" placeholder="••••••••">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-two-factor">Двухфакторная аутентификация</label>
+                                <div class="toggle-setting">
+                                    <div class="toggle-info">
+                                        <span class="toggle-title" data-translate="2fa-title">Включить 2FA для дополнительной защиты</span>
+                                        <span class="toggle-description" data-translate="2fa-desc">Требуется код из SMS или приложения при входе</span>
+                                    </div>
+                                    <label class="toggle-switch">
+                                        <input type="checkbox" id="two-factor-auth">
+                                        <span class="toggle-slider"></span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-active-sessions">Активные сессии</label>
+                                <div class="active-sessions">
+                                    <div class="session-item active">
+                                        <i class="fas fa-desktop"></i>
+                                        <div class="session-info">
+                                            <span class="session-device" data-translate="session-device-1">Chrome на Windows</span>
+                                            <span class="session-location" data-translate="session-location-1">Москва, Россия</span>
+                                        </div>
+                                        <span class="session-status" data-translate="session-current">Текущая сессия</span>
+                                    </div>
+                                    <div class="session-item">
+                                        <i class="fas fa-mobile-alt"></i>
+                                        <div class="session-info">
+                                            <span class="session-device" data-translate="session-device-2">Safari на iPhone</span>
+                                            <span class="session-location" data-translate="session-location-2">Москва, Россия</span>
+                                        </div>
+                                        <button class="btn btn-sm btn-outline" data-translate="btn-end-session">Завершить</button>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-key"></i>
+                                    <span data-translate="btn-change-password">Изменить пароль</span>
+                                </button>
+                                <button type="button" class="btn btn-outline" onclick="logoutAllDevices()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span data-translate="btn-logout-all">Выйти со всех устройств</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Notification Settings -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-bell"></i>
+                                <span data-translate="section-notifications-title">Уведомления</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="notification-settings">
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-email-title">Email уведомления</h4>
+                                    <p class="toggle-description" data-translate="notification-email-desc">Получать уведомления на электронную почту</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="email-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-sms-title">SMS уведомления</h4>
+                                    <p class="toggle-description" data-translate="notification-sms-desc">Получать SMS о важных событиях</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="sms-notifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-push-title">Push уведомления</h4>
+                                    <p class="toggle-description" data-translate="notification-push-desc">Получать push-уведомления в браузере</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="push-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-jobs-title">Новые вакансии</h4>
+                                    <p class="toggle-description" data-translate="notification-jobs-desc">Уведомлять о подходящих вакансиях</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="job-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-housing-title">Новое жильё</h4>
+                                    <p class="toggle-description" data-translate="notification-housing-desc">Уведомлять о новых предложениях жилья</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="housing-notifications" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="notification-newsletter-title">Рассылка новостей</h4>
+                                    <p class="toggle-description" data-translate="notification-newsletter-desc">Получать новости миграционного законодательства</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="newsletter-notifications">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Language & Region Settings -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-globe"></i>
+                                <span data-translate="section-language-title">Язык и регион</span>
+                            </h2>
+                        </div>
+                        
+                        <form id="language-settings-form" class="settings-form">
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-interface-language">Язык интерфейса</label>
+                                <select class="form-input" id="interface-language">
+                                    <option value="ru">🇷🇺 Русский</option>
+                                    <option value="uz">🇺🇿 O'zbek</option>
+                                    <option value="tg">🇹🇯 Тоҷикӣ</option>
+                                    <option value="en">🇬🇧 English</option>
+                                    <option value="kg">🇰🇬 Кыргызча</option>
+                                    <option value="az">🇦🇿 Azərbaycan</option>
+                                    <option value="mn">🇲🇳 Монгол</option>
+                                    <option value="zh">🇨🇳 中文</option>
+                                    <option value="ar">🇸🇦 العربية</option>
+                                    <option value="tr">🇹🇷 Türkçe</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-timezone">Часовой пояс</label>
+                                <select class="form-input" id="timezone">
+                                    <option value="Europe/Moscow">🕐 Москва (UTC+3)</option>
+                                    <option value="Asia/Yekaterinburg">🕐 Екатеринбург (UTC+5)</option>
+                                    <option value="Asia/Omsk">🕐 Омск (UTC+6)</option>
+                                    <option value="Asia/Krasnoyarsk">🕐 Красноярск (UTC+7)</option>
+                                    <option value="Asia/Irkutsk">🕐 Иркутск (UTC+8)</option>
+                                    <option value="Asia/Yakutsk">🕐 Якутск (UTC+9)</option>
+                                    <option value="Asia/Vladivostok">🕐 Владивосток (UTC+10)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-date-format">Формат даты</label>
+                                <select class="form-input" id="date-format">
+                                    <option value="DD.MM.YYYY">ДД.ММ.ГГГГ (31.12.2026)</option>
+                                    <option value="MM/DD/YYYY">ММ/ДД/ГГГГ (12/31/2026)</option>
+                                    <option value="YYYY-MM-DD">ГГГГ-ММ-ДД (2026-12-31)</option>
+                                </select>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i>
+                                    <span data-translate="btn-save">Сохранить</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                    <!-- Privacy Settings -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-lock"></i>
+                                <span data-translate="section-privacy-title">Конфиденциальность</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="privacy-settings">
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="privacy-profile-title">Профиль виден всем</h4>
+                                    <p class="toggle-description" data-translate="privacy-profile-desc">Разрешить другим пользователям видеть ваш профиль</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="profile-visible" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="privacy-phone-title">Телефон виден работодателям</h4>
+                                    <p class="toggle-description" data-translate="privacy-phone-desc">Показывать номер телефона в резюме</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="phone-visible" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="privacy-activity-title">Активность видна в сообществе</h4>
+                                    <p class="toggle-description" data-translate="privacy-activity-desc">Показывать вашу активность на форуме</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="activity-visible">
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="toggle-setting">
+                                <div class="toggle-info">
+                                    <h4 class="toggle-title" data-translate="privacy-online-title">Статус онлайн</h4>
+                                    <p class="toggle-description" data-translate="privacy-online-desc">Показывать, когда вы онлайн</p>
+                                </div>
+                                <label class="toggle-switch">
+                                    <input type="checkbox" id="online-status" checked>
+                                    <span class="toggle-slider"></span>
+                                </label>
+                            </div>
+                            
+                            <div class="form-actions">
+                                <button type="button" class="btn btn-primary" onclick="savePrivacySettings()">
+                                    <i class="fas fa-save"></i>
+                                    <span data-translate="btn-save">Сохранить настройки</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Data & Storage -->
+                    <div class="settings-section">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-database"></i>
+                                <span data-translate="section-data-title">Данные и хранилище</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="storage-info">
+                            <div class="storage-card">
+                                <div class="storage-header">
+                                    <h4 data-translate="storage-usage-title">Использование хранилища</h4>
+                                    <span class="storage-used">2.5 ГБ из 5 ГБ</span>
+                                </div>
+                                <div class="storage-bar">
+                                    <div class="storage-fill" style="width: 50%"></div>
+                                </div>
+                                <div class="storage-breakdown">
+                                    <div class="storage-item">
+                                        <span class="storage-label" data-translate="storage-documents">Документы</span>
+                                        <span class="storage-value">1.2 ГБ</span>
+                                    </div>
+                                    <div class="storage-item">
+                                        <span class="storage-label" data-translate="storage-messages">Сообщения</span>
+                                        <span class="storage-value">800 МБ</span>
+                                    </div>
+                                    <div class="storage-item">
+                                        <span class="storage-label" data-translate="storage-cache">Кэш</span>
+                                        <span class="storage-value">500 МБ</span>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="storage-actions">
+                                <button class="btn btn-outline btn-full" onclick="clearCache()">
+                                    <i class="fas fa-broom"></i>
+                                    <span data-translate="btn-clear-cache">Очистить кэш</span>
+                                </button>
+                                <button class="btn btn-outline btn-full" onclick="downloadData()">
+                                    <i class="fas fa-download"></i>
+                                    <span data-translate="btn-download-data">Скачать мои данные</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Danger Zone -->
+                    <div class="settings-section danger-zone">
+                        <div class="section-header">
+                            <h2>
+                                <i class="fas fa-exclamation-triangle"></i>
+                                <span data-translate="section-danger-title">Опасная зона</span>
+                            </h2>
+                        </div>
+                        
+                        <div class="danger-actions">
+                            <div class="danger-item">
+                                <div class="danger-info">
+                                    <h4 data-translate="danger-delete-title">Удалить аккаунт</h4>
+                                    <p data-translate="danger-delete-desc">Все ваши данные будут удалены безвозвратно. Это действие нельзя отменить.</p>
+                                </div>
+                                <button class="btn btn-danger" onclick="confirmDeleteAccount()">
+                                    <i class="fas fa-trash"></i>
+                                    <span data-translate="btn-delete-account">Удалить аккаунт</span>
+                                </button>
+                            </div>
+                            
+                            <div class="danger-item">
+                                <div class="danger-info">
+                                    <h4 data-translate="danger-logout-title">Выйти со всех устройств</h4>
+                                    <p data-translate="danger-logout-desc">Завершить все активные сессии на всех устройствах</p>
+                                </div>
+                                <button class="btn btn-danger" onclick="logoutAllDevices()">
+                                    <i class="fas fa-sign-out-alt"></i>
+                                    <span data-translate="btn-logout-all">Выйти везде</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Delete Account Modal -->
+    <div class="modal" id="delete-account-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon modal-icon-danger">
+                    <i class="fas fa-exclamation-triangle"></i>
+                </div>
+                <h2 data-translate="modal-delete-title">Удаление аккаунта</h2>
+            </div>
+            <div class="modal-body">
+                <div class="warning-box">
+                    <i class="fas fa-exclamation-circle"></i>
+                    <p data-translate="delete-warning">Вы уверены, что хотите удалить аккаунт? Это действие нельзя отменить.</p>
+                </div>
+                
+                <div class="delete-consequences">
+                    <h4 data-translate="delete-consequences-title">Что будет удалено:</h4>
+                    <ul>
+                        <li data-translate="delete-consequence-1">✓ Все личные данные</li>
+                        <li data-translate="delete-consequence-2">✓ История вакансий и откликов</li>
+                        <li data-translate="delete-consequence-3">✓ Документы и загрузки</li>
+                        <li data-translate="delete-consequence-4">✓ Сообщения в сообществе</li>
+                        <li data-translate="delete-consequence-5">✓ Активные подписки</li>
+                    </ul>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label" data-translate="label-delete-confirm">Введите "УДАЛИТЬ" для подтверждения</label>
+                    <input type="text" class="form-input" id="delete-confirm-text" data-translate-placeholder="placeholder-delete-confirm" placeholder="Введите УДАЛИТЬ">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-danger btn-full" id="modal-confirm-delete">
+                    <i class="fas fa-trash"></i>
+                    <span data-translate="btn-delete-confirm">Удалить аккаунт</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/settings.js"></script>
+</body>
+</html>

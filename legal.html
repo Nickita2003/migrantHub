@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Юридическая помощь — MigrantHub">
+    <title data-translate="page-title-legal">Юридическая помощь — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link active" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="legal-status">
+                            <h4 data-translate="legal-documents-status">Статус документов</h4>
+                            <div class="status-item">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="legal-patent-status">Патент: Активен</span>
+                            </div>
+                            <div class="status-item">
+                                <i class="fas fa-clock"></i>
+                                <span data-translate="legal-registration-status">Регистрация: 15 дней</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="legal.html" class="nav-item active">
+                            <i class="fas fa-balance-scale"></i>
+                            <span data-translate="nav-legal">Юрист</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge-247">24/7</div>
+                        <h4 data-translate="promo-legal-title">Экстренная помощь</h4>
+                        <p data-translate="promo-legal-desc">Юрист на связи в любое время</p>
+                        <a href="#consultation" class="btn btn-primary btn-sm btn-full" data-translate="btn-get-help">Получить помощь</a>
+                    </div>
+                </aside>
+
+                <!-- Legal Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-legal-title">Юридическая помощь</h1>
+                            <p data-translate="page-legal-subtitle">Онлайн-консультации с миграционными юристами</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <a href="#consultation" class="btn btn-primary btn-sm" data-translate="btn-request-call">
+                                <i class="fas fa-phone"></i>
+                                Заказать звонок
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Legal Services -->
+                    <div class="section-header">
+                        <h2 data-translate="legal-services-title">Наши услуги</h2>
+                        <p data-translate="legal-services-subtitle">Выберите подходящий формат консультации</p>
+                    </div>
+                    
+                    <div class="legal-services-grid">
+                        <div class="service-card featured">
+                            <div class="service-badge" data-translate="badge-popular">Популярное</div>
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <h3 class="service-title" data-translate="service-chat-title">Онлайн-консультация</h3>
+                            <p class="service-description" data-translate="service-chat-desc">Чат с юристом в реальном времени</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="service-chat-feature-1">Ответ в течение 15 минут</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-chat-feature-2">История переписки</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-chat-feature-3">Документы в чате</span></li>
+                            </ul>
+                            <div class="service-price" data-translate="service-chat-price">1 500 ₽/час</div>
+                            <button class="btn btn-primary btn-full btn-book-service" data-service="chat" data-price="1500">
+                                <i class="fas fa-comments"></i>
+                                <span data-translate="btn-start-chat">Начать чат</span>
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <h3 class="service-title" data-translate="service-video-title">Видеоконсультация</h3>
+                            <p class="service-description" data-translate="service-video-desc">Видеовстреча с юристом</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="service-video-feature-1">Личное общение</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-video-feature-2">Демонстрация документов</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-video-feature-3">Запись встречи</span></li>
+                            </ul>
+                            <div class="service-price" data-translate="service-video-price">2 500 ₽/час</div>
+                            <button class="btn btn-outline btn-full btn-book-service" data-service="video" data-price="2500">
+                                <i class="fas fa-video"></i>
+                                <span data-translate="btn-book">Записаться</span>
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <h3 class="service-title" data-translate="service-documents-title">Оформление документов</h3>
+                            <p class="service-description" data-translate="service-documents-desc">Помощь с заполнением и подачей</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="service-documents-feature-1">Проверка документов</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-documents-feature-2">Заполнение форм</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-documents-feature-3">Сопровождение</span></li>
+                            </ul>
+                            <div class="service-price" data-translate="service-documents-price">от 3 000 ₽</div>
+                            <button class="btn btn-outline btn-full btn-book-service" data-service="documents" data-price="3000">
+                                <i class="fas fa-file-signature"></i>
+                                <span data-translate="btn-order">Заказать</span>
+                            </button>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <h3 class="service-title" data-translate="service-representation-title">Представительство</h3>
+                            <p class="service-description" data-translate="service-representation-desc">Юрист сопровождает в госорганах</p>
+                            <ul class="service-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="service-representation-feature-1">Личное присутствие</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-representation-feature-2">Защита интересов</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="service-representation-feature-3">Полное сопровождение</span></li>
+                            </ul>
+                            <div class="service-price" data-translate="service-representation-price">от 10 000 ₽</div>
+                            <button class="btn btn-outline btn-full btn-book-service" data-service="representation" data-price="10000">
+                                <i class="fas fa-user-shield"></i>
+                                <span data-translate="btn-order">Заказать</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Lawyers Team -->
+                    <div class="section-header">
+                        <h2 data-translate="lawyers-title">Наши юристы</h2>
+                        <p data-translate="lawyers-subtitle">Опытные специалисты по миграционному праву</p>
+                    </div>
+                    
+                    <div class="lawyers-grid">
+                        <div class="lawyer-card">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="lawyer-name" data-translate="lawyer-1-name">Иванов Петр</h3>
+                            <p class="lawyer-specialty" data-translate="lawyer-1-specialty">Миграционное право</p>
+                            <p class="lawyer-experience" data-translate="lawyer-1-experience">10 лет опыта</p>
+                            <div class="lawyer-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span data-translate="lawyer-1-rating">(4.9)</span>
+                            </div>
+                            <p class="lawyer-cases" data-translate="lawyer-1-cases">124 успешных дела</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-select-lawyer" data-lawyer="ivanov">
+                                <i class="fas fa-user-check"></i>
+                                <span data-translate="btn-select">Выбрать</span>
+                            </button>
+                        </div>
+                        
+                        <div class="lawyer-card">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="lawyer-name" data-translate="lawyer-2-name">Смирнова Анна</h3>
+                            <p class="lawyer-specialty" data-translate="lawyer-2-specialty">Трудовое право</p>
+                            <p class="lawyer-experience" data-translate="lawyer-2-experience">8 лет опыта</p>
+                            <div class="lawyer-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span data-translate="lawyer-2-rating">(4.8)</span>
+                            </div>
+                            <p class="lawyer-cases" data-translate="lawyer-2-cases">98 успешных дел</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-select-lawyer" data-lawyer="smirnova">
+                                <i class="fas fa-user-check"></i>
+                                <span data-translate="btn-select">Выбрать</span>
+                            </button>
+                        </div>
+                        
+                        <div class="lawyer-card">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="lawyer-name" data-translate="lawyer-3-name">Алиев Рустам</h3>
+                            <p class="lawyer-specialty" data-translate="lawyer-3-specialty">Документы и патенты</p>
+                            <p class="lawyer-experience" data-translate="lawyer-3-experience">12 лет опыта</p>
+                            <div class="lawyer-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span data-translate="lawyer-3-rating">(5.0)</span>
+                            </div>
+                            <p class="lawyer-cases" data-translate="lawyer-3-cases">215 успешных дел</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-select-lawyer" data-lawyer="aliev">
+                                <i class="fas fa-user-check"></i>
+                                <span data-translate="btn-select">Выбрать</span>
+                            </button>
+                        </div>
+                        
+                        <div class="lawyer-card">
+                            <div class="lawyer-avatar">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <h3 class="lawyer-name" data-translate="lawyer-4-name">Козлова Елена</h3>
+                            <p class="lawyer-specialty" data-translate="lawyer-4-specialty">Гражданство и ВНЖ</p>
+                            <p class="lawyer-experience" data-translate="lawyer-4-experience">15 лет опыта</p>
+                            <div class="lawyer-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span data-translate="lawyer-4-rating">(5.0)</span>
+                            </div>
+                            <p class="lawyer-cases" data-translate="lawyer-4-cases">187 успешных дел</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-select-lawyer" data-lawyer="kozlova">
+                                <i class="fas fa-user-check"></i>
+                                <span data-translate="btn-select">Выбрать</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Legal Topics -->
+                    <div class="section-header">
+                        <h2 data-translate="topics-title">Популярные темы</h2>
+                        <p data-translate="topics-subtitle">Частые вопросы и решения</p>
+                    </div>
+                    
+                    <div class="topics-grid">
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-passport"></i>
+                            </div>
+                            <h4 data-translate="topic-1-title">Оформление патента</h4>
+                            <p data-translate="topic-1-desc">Пошаговая инструкция получения патента на работу</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-id-card"></i>
+                            </div>
+                            <h4 data-translate="topic-2-title">Регистрация по месту пребывания</h4>
+                            <p data-translate="topic-2-desc">Как правильно оформить временную регистрацию</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-plane-departure"></i>
+                            </div>
+                            <h4 data-translate="topic-3-title">Выезд и въезд в РФ</h4>
+                            <p data-translate="topic-3-desc">Правила пересечения границы и сроки пребывания</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h4 data-translate="topic-4-title">РВП и ВНЖ</h4>
+                            <p data-translate="topic-4-desc">Получение разрешения на временное проживание и вид на жительство</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h4 data-translate="topic-5-title">Трудовые права</h4>
+                            <p data-translate="topic-5-desc">Защита прав трудовых мигрантов</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="topic-card">
+                            <div class="topic-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <h4 data-translate="topic-6-title">Что делать при депортации</h4>
+                            <p data-translate="topic-6-desc">Порядок обжалования и юридическая помощь</p>
+                            <a href="#" class="topic-link" data-translate="topic-more">
+                                Подробнее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- FAQ Section -->
+                    <div class="section-header">
+                        <h2 data-translate="faq-title">Частые вопросы</h2>
+                        <p data-translate="faq-subtitle">Ответы на популярные вопросы</p>
+                    </div>
+                    
+                    <div class="faq-section">
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span data-translate="faq-1-question">Как оформить патент на работу?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-translate="faq-1-answer">Патент оформляется через МФЦ. Необходимые документы: паспорт, миграционная карта, медицинская справка, сертификат о знании русского языка, полис ДМС. Срок оформления — до 30 дней.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span data-translate="faq-2-question">Что делать при утере документов?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-translate="faq-2-answer">Необходимо немедленно обратиться в полицию для получения справки об утере, затем в миграционный центр для восстановления документов. Наши юристы могут сопровождать этот процесс.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span data-translate="faq-3-question">Как продлить регистрацию?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-translate="faq-3-answer">Регистрацию можно продлить через работодателя или арендодателя. Необходимо подать заявление в МФЦ за 7 дней до истечения срока текущей регистрации.</p>
+                            </div>
+                        </div>
+                        
+                        <div class="faq-item">
+                            <button class="faq-question">
+                                <span data-translate="faq-4-question">Какие права есть у трудового мигранта?</span>
+                                <i class="fas fa-chevron-down"></i>
+                            </button>
+                            <div class="faq-answer">
+                                <p data-translate="faq-4-answer">Трудовой мигрант имеет право на своевременную оплату труда, безопасные условия работы, медицинскую помощь, защиту от дискриминации. При нарушении прав можно обратиться в трудовую инспекцию или к юристу.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Emergency Contact -->
+                    <div class="emergency-banner" id="consultation">
+                        <div class="emergency-content">
+                            <div class="emergency-icon">
+                                <i class="fas fa-phone-volume"></i>
+                            </div>
+                            <div class="emergency-info">
+                                <h3 data-translate="emergency-title">Экстренная юридическая помощь</h3>
+                                <p data-translate="emergency-desc">Если у вас срочный вопрос — позвоните нам прямо сейчас</p>
+                                <a href="tel:+79591227510" class="emergency-phone">+7 (959) 122-75-10</a>
+                            </div>
+                            <div class="emergency-hours">
+                                <i class="fas fa-clock"></i>
+                                <span data-translate="emergency-hours">24/7</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Booking Modal -->
+    <div class="modal" id="booking-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-calendar-check"></i>
+                </div>
+                <h2 data-translate="modal-booking-title">Запись на консультацию</h2>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span data-translate="summary-service">Услуга:</span>
+                        <span id="modal-service-name">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-translate="summary-price">Стоимость:</span>
+                        <span id="modal-service-amount" class="summary-amount">0 ₽</span>
+                    </div>
+                </div>
+                
+                <form class="booking-form">
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-name">Ваше имя</label>
+                        <input type="text" class="form-input" data-translate-placeholder="placeholder-name" placeholder="Иван Иванов" id="booking-name">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-phone">Телефон</label>
+                        <input type="tel" class="form-input" data-translate-placeholder="placeholder-phone" placeholder="+7 (___) ___-__-__" id="booking-phone">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-datetime">Дата и время</label>
+                        <input type="datetime-local" class="form-input" id="booking-datetime">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-description">Описание проблемы</label>
+                        <textarea class="form-input" rows="4" data-translate-placeholder="placeholder-description" placeholder="Опишите ваш вопрос..." id="booking-description"></textarea>
+                    </div>
+                </form>
+                
+                <div class="payment-security">
+                    <i class="fas fa-shield-check"></i>
+                    <span data-translate="security-text">Конфиденциальность гарантирована</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-primary btn-full" id="modal-confirm">
+                    <i class="fas fa-calendar-check"></i>
+                    <span data-translate="btn-book-confirm">Записаться</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/legal.js"></script>
+</body>
+</html>

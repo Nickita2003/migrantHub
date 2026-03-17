@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Сообщество мигрантов — MigrantHub">
+    <title data-translate="page-title-community">Сообщество — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+                <a href="community.html" class="nav-link active" data-translate="nav-community">Сообщество</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="community-stats">
+                            <h4 data-translate="community-activity">Моя активность</h4>
+                            <div class="stat-item">
+                                <i class="fas fa-comment"></i>
+                                <span id="stat-messages">0</span>
+                                <span data-translate="stat-messages-label">сообщений</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-thumbs-up"></i>
+                                <span id="stat-likes">0</span>
+                                <span data-translate="stat-likes-label">лайков</span>
+                            </div>
+                            <div class="stat-item">
+                                <i class="fas fa-bookmark"></i>
+                                <span id="stat-saves">0</span>
+                                <span data-translate="stat-saves-label">сохранений</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="community.html" class="nav-item active">
+                            <i class="fas fa-users"></i>
+                            <span data-translate="nav-community">Сообщество</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge-new">Новое</div>
+                        <h4 data-translate="promo-mentor-title">Группа взаимопомощи</h4>
+                        <p data-translate="promo-mentor-desc">Найдите наставника из вашей страны</p>
+                        <a href="#mentors" class="btn btn-primary btn-sm btn-full" data-translate="btn-find-mentor">Найти наставника</a>
+                    </div>
+                </aside>
+
+                <!-- Community Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-community-title">Сообщество мигрантов</h1>
+                            <p data-translate="page-community-subtitle">Форумы, чаты и поддержка от уже адаптировавшихся</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <button class="btn btn-primary btn-sm" onclick="openCreateTopicModal()">
+                                <i class="fas fa-plus"></i>
+                                <span data-translate="btn-create-topic">Создать тему</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Community Stats Bar -->
+                    <div class="community-stats-bar">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-blue">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">50,000+</span>
+                                <span class="stat-label" data-translate="community-members">Участников сообщества</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-green">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">10,000+</span>
+                                <span class="stat-label" data-translate="community-topics">Тем на форуме</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-purple">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">24/7</span>
+                                <span class="stat-label" data-translate="community-support">Поддержка онлайн</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-orange">
+                                <i class="fas fa-globe"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value">15+</span>
+                                <span class="stat-label" data-translate="community-countries">Стран представлено</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Forum Categories -->
+                    <div class="section-header">
+                        <h2 data-translate="forum-categories-title">Форумы по странам</h2>
+                        <p data-translate="forum-categories-subtitle">Общайтесь с земляками и делитесь опытом</p>
+                    </div>
+                    
+                    <div class="forum-categories" id="forum-categories">
+                        <div class="forum-card" data-country="uz">
+                            <div class="forum-flag">🇺🇿</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-uz-title">Узбекистан</h3>
+                                <p class="forum-description" data-translate="forum-uz-desc">Форум для мигрантов из Узбекистана</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-uz-members">12,345 участников</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-uz-topics">5,678 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="forum-card" data-country="tg">
+                            <div class="forum-flag">🇹🇯</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-tg-title">Таджикистан</h3>
+                                <p class="forum-description" data-translate="forum-tg-desc">Форум для мигрантов из Таджикистана</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-tg-members">9,876 участников</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-tg-topics">4,321 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="forum-card" data-country="kg">
+                            <div class="forum-flag">🇰🇬</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-kg-title">Кыргызстан</h3>
+                                <p class="forum-description" data-translate="forum-kg-desc">Форум для мигрантов из Кыргызстана</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-kg-members">6,543 участника</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-kg-topics">3,210 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="forum-card" data-country="az">
+                            <div class="forum-flag">🇦🇿</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-az-title">Азербайджан</h3>
+                                <p class="forum-description" data-translate="forum-az-desc">Форум для мигрантов из Азербайджана</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-az-members">4,567 участников</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-az-topics">2,345 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="forum-card" data-country="mn">
+                            <div class="forum-flag">🇲🇳</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-mn-title">Монголия</h3>
+                                <p class="forum-description" data-translate="forum-mn-desc">Форум для мигрантов из Монголии</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-mn-members">2,345 участников</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-mn-topics">1,234 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="forum-card" data-country="general">
+                            <div class="forum-flag">🌍</div>
+                            <div class="forum-info">
+                                <h3 class="forum-title" data-translate="forum-general-title">Общий форум</h3>
+                                <p class="forum-description" data-translate="forum-general-desc">Общий форум для всех мигрантов</p>
+                                <div class="forum-meta">
+                                    <span class="forum-members">
+                                        <i class="fas fa-users"></i>
+                                        <span data-translate="forum-general-members">34,567 участников</span>
+                                    </span>
+                                    <span class="forum-topics">
+                                        <i class="fas fa-comment"></i>
+                                        <span data-translate="forum-general-topics">12,345 тем</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <a href="#" class="btn btn-outline btn-sm forum-enter" data-translate="btn-enter">
+                                <span data-translate="btn-enter-text">Войти</span>
+                                <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Recent Topics -->
+                    <div class="section-header">
+                        <h2 data-translate="recent-topics-title">Последние темы</h2>
+                        <a href="#" class="view-all" data-translate="view-all-topics">
+                            Все темы <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="topics-list" id="topics-list">
+                        <div class="topic-item">
+                            <div class="topic-vote">
+                                <button class="vote-btn vote-up"><i class="fas fa-chevron-up"></i></button>
+                                <span class="vote-count">24</span>
+                                <button class="vote-btn vote-down"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="topic-content">
+                                <div class="topic-header">
+                                    <h4 class="topic-title" data-translate="topic-1-title">Как оформить патент в Москве? Пошаговая инструкция</h4>
+                                    <div class="topic-tags">
+                                        <span class="topic-tag tag-blue" data-translate="tag-documents">Документы</span>
+                                        <span class="topic-tag tag-green" data-translate="tag-moscow">Москва</span>
+                                    </div>
+                                </div>
+                                <p class="topic-preview" data-translate="topic-1-preview">Всем привет! Подскажите пожалуйста, какие документы нужны для оформления патента? Сколько это стоит и сколько времени занимает? Заранее спасибо!</p>
+                                <div class="topic-meta">
+                                    <div class="topic-author">
+                                        <div class="author-avatar">👤</div>
+                                        <div class="author-info">
+                                            <span class="author-name" data-translate="topic-1-author">Алишер К.</span>
+                                            <span class="author-country">🇺🇿 Узбекистан</span>
+                                        </div>
+                                    </div>
+                                    <div class="topic-stats">
+                                        <span class="topic-stat">
+                                            <i class="fas fa-comment"></i>
+                                            <span data-translate="topic-1-replies">23 ответа</span>
+                                        </span>
+                                        <span class="topic-stat">
+                                            <i class="fas fa-eye"></i>
+                                            <span data-translate="topic-1-views">1,234 просмотра</span>
+                                        </span>
+                                        <span class="topic-time" data-translate="topic-1-time">2 часа назад</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="topic-item">
+                            <div class="topic-vote">
+                                <button class="vote-btn vote-up"><i class="fas fa-chevron-up"></i></button>
+                                <span class="vote-count">18</span>
+                                <button class="vote-btn vote-down"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="topic-content">
+                                <div class="topic-header">
+                                    <h4 class="topic-title" data-translate="topic-2-title">Ищу работу в строительстве. Опыт 5 лет</h4>
+                                    <div class="topic-tags">
+                                        <span class="topic-tag tag-orange" data-translate="tag-work">Работа</span>
+                                        <span class="topic-tag tag-blue" data-translate="tag-construction">Строительство</span>
+                                    </div>
+                                </div>
+                                <p class="topic-preview" data-translate="topic-2-preview">Здравствуйте! Ищу работу в строительстве. Есть опыт работы 5 лет, все документы в порядке. Рассмотрю любые предложения в Москве и области.</p>
+                                <div class="topic-meta">
+                                    <div class="topic-author">
+                                        <div class="author-avatar">👤</div>
+                                        <div class="author-info">
+                                            <span class="author-name" data-translate="topic-2-author">Рустам М.</span>
+                                            <span class="author-country">🇹🇯 Таджикистан</span>
+                                        </div>
+                                    </div>
+                                    <div class="topic-stats">
+                                        <span class="topic-stat">
+                                            <i class="fas fa-comment"></i>
+                                            <span data-translate="topic-2-replies">12 ответов</span>
+                                        </span>
+                                        <span class="topic-stat">
+                                            <i class="fas fa-eye"></i>
+                                            <span data-translate="topic-2-views">567 просмотров</span>
+                                        </span>
+                                        <span class="topic-time" data-translate="topic-2-time">5 часов назад</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="topic-item">
+                            <div class="topic-vote">
+                                <button class="vote-btn vote-up"><i class="fas fa-chevron-up"></i></button>
+                                <span class="vote-count">32</span>
+                                <button class="vote-btn vote-down"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="topic-content">
+                                <div class="topic-header">
+                                    <h4 class="topic-title" data-translate="topic-3-title">Советы по поиску жилья. Как не попасть на мошенников?</h4>
+                                    <div class="topic-tags">
+                                        <span class="topic-tag tag-purple" data-translate="tag-housing">Жильё</span>
+                                        <span class="topic-tag tag-red" data-translate="tag-safety">Безопасность</span>
+                                    </div>
+                                </div>
+                                <p class="topic-preview" data-translate="topic-3-preview">Делюсь опытом поиска жилья в Москве. Рассказываю как распознать мошенников и какие вопросы задавать арендодателю. Читайте до конца!</p>
+                                <div class="topic-meta">
+                                    <div class="topic-author">
+                                        <div class="author-avatar">👤</div>
+                                        <div class="author-info">
+                                            <span class="author-name" data-translate="topic-3-author">Фаррух А.</span>
+                                            <span class="author-country">🇺🇿 Узбекистан</span>
+                                        </div>
+                                    </div>
+                                    <div class="topic-stats">
+                                        <span class="topic-stat">
+                                            <i class="fas fa-comment"></i>
+                                            <span data-translate="topic-3-replies">45 ответов</span>
+                                        </span>
+                                        <span class="topic-stat">
+                                            <i class="fas fa-eye"></i>
+                                            <span data-translate="topic-3-views">2,345 просмотров</span>
+                                        </span>
+                                        <span class="topic-time" data-translate="topic-3-time">1 день назад</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="topic-item">
+                            <div class="topic-vote">
+                                <button class="vote-btn vote-up"><i class="fas fa-chevron-up"></i></button>
+                                <span class="vote-count">15</span>
+                                <button class="vote-btn vote-down"><i class="fas fa-chevron-down"></i></button>
+                            </div>
+                            <div class="topic-content">
+                                <div class="topic-header">
+                                    <h4 class="topic-title" data-translate="topic-4-title">Вопросы по регистрации. Помогите разобраться</h4>
+                                    <div class="topic-tags">
+                                        <span class="topic-tag tag-blue" data-translate="tag-documents">Документы</span>
+                                        <span class="topic-tag tag-green" data-translate="tag-registration">Регистрация</span>
+                                    </div>
+                                </div>
+                                <p class="topic-preview" data-translate="topic-4-preview">Подскажите пожалуйста, как продлить регистрацию? Работодатель говорит одно, арендодатель другое. Кто прав?</p>
+                                <div class="topic-meta">
+                                    <div class="topic-author">
+                                        <div class="author-avatar">👤</div>
+                                        <div class="author-info">
+                                            <span class="author-name" data-translate="topic-4-author">Джамшед Р.</span>
+                                            <span class="author-country">🇹🇯 Таджикистан</span>
+                                        </div>
+                                    </div>
+                                    <div class="topic-stats">
+                                        <span class="topic-stat">
+                                            <i class="fas fa-comment"></i>
+                                            <span data-translate="topic-4-replies">67 ответов</span>
+                                        </span>
+                                        <span class="topic-stat">
+                                            <i class="fas fa-eye"></i>
+                                            <span data-translate="topic-4-views">3,456 просмотров</span>
+                                        </span>
+                                        <span class="topic-time" data-translate="topic-4-time">2 дня назад</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Mentors Section -->
+                    <div class="section-header" id="mentors">
+                        <h2 data-translate="mentors-title">Наставники сообщества</h2>
+                        <p data-translate="mentors-subtitle">Опытные мигранты, которые помогут вам адаптироваться</p>
+                    </div>
+                    
+                    <div class="mentors-grid">
+                        <div class="mentor-card">
+                            <div class="mentor-avatar">👨‍💼</div>
+                            <h3 class="mentor-name" data-translate="mentor-1-name">Бахром Т.</h3>
+                            <p class="mentor-country">🇺🇿 Узбекистан</p>
+                            <p class="mentor-experience" data-translate="mentor-1-experience">В России 8 лет</p>
+                            <div class="mentor-specialties">
+                                <span class="specialty-tag" data-translate="mentor-specialty-work">Работа</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-documents">Документы</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-housing">Жильё</span>
+                            </div>
+                            <div class="mentor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span data-translate="mentor-1-rating">(5.0)</span>
+                            </div>
+                            <p class="mentor-helped" data-translate="mentor-1-helped">Помог 150+ людям</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-contact-mentor" data-mentor="bahrom">
+                                <i class="fas fa-comment"></i>
+                                <span data-translate="btn-contact">Связаться</span>
+                            </button>
+                        </div>
+                        
+                        <div class="mentor-card">
+                            <div class="mentor-avatar">👩‍💼</div>
+                            <h3 class="mentor-name" data-translate="mentor-2-name">Мадина К.</h3>
+                            <p class="mentor-country">🇰🇬 Кыргызстан</p>
+                            <p class="mentor-experience" data-translate="mentor-2-experience">В России 6 лет</p>
+                            <div class="mentor-specialties">
+                                <span class="specialty-tag" data-translate="mentor-specialty-education">Обучение</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-adaptation">Адаптация</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-family">Семья</span>
+                            </div>
+                            <div class="mentor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star-half-alt"></i>
+                                <span data-translate="mentor-2-rating">(4.8)</span>
+                            </div>
+                            <p class="mentor-helped" data-translate="mentor-2-helped">Помогла 120+ людям</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-contact-mentor" data-mentor="madina">
+                                <i class="fas fa-comment"></i>
+                                <span data-translate="btn-contact">Связаться</span>
+                            </button>
+                        </div>
+                        
+                        <div class="mentor-card">
+                            <div class="mentor-avatar">👨‍💼</div>
+                            <h3 class="mentor-name" data-translate="mentor-3-name">Анвар С.</h3>
+                            <p class="mentor-country">🇹🇯 Таджикистан</p>
+                            <p class="mentor-experience" data-translate="mentor-3-experience">В России 10 лет</p>
+                            <div class="mentor-specialties">
+                                <span class="specialty-tag" data-translate="mentor-specialty-business">Бизнес</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-documents">Документы</span>
+                                <span class="specialty-tag" data-translate="mentor-specialty-law">Право</span>
+                            </div>
+                            <div class="mentor-rating">
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <i class="fas fa-star"></i>
+                                <span data-translate="mentor-3-rating">(5.0)</span>
+                            </div>
+                            <p class="mentor-helped" data-translate="mentor-3-helped">Помог 200+ людям</p>
+                            <button class="btn btn-primary btn-sm btn-full btn-contact-mentor" data-mentor="anwar">
+                                <i class="fas fa-comment"></i>
+                                <span data-translate="btn-contact">Связаться</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- News Section -->
+                    <div class="section-header">
+                        <h2 data-translate="news-title">Новости миграционного законодательства</h2>
+                        <p data-translate="news-subtitle">Актуальная информация об изменениях в законах</p>
+                    </div>
+                    
+                    <div class="news-grid">
+                        <div class="news-card">
+                            <div class="news-date">
+                                <i class="fas fa-calendar"></i>
+                                <span data-translate="news-1-date">15 Февраля 2026</span>
+                            </div>
+                            <h3 class="news-title" data-translate="news-1-title">Новые правила оформления патента с 1 марта 2026</h3>
+                            <p class="news-preview" data-translate="news-1-preview">МВД РФ объявило об изменениях в процедуре оформления патента для трудовых мигрантов...</p>
+                            <a href="#" class="news-link" data-translate="news-read-more">
+                                Читать далее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="news-card">
+                            <div class="news-date">
+                                <i class="fas fa-calendar"></i>
+                                <span data-translate="news-2-date">10 Февраля 2026</span>
+                            </div>
+                            <h3 class="news-title" data-translate="news-2-title">Изменения в сроках временного пребывания</h3>
+                            <p class="news-preview" data-translate="news-2-preview">Правительство РФ внесло изменения в правила временного пребывания иностранных граждан...</p>
+                            <a href="#" class="news-link" data-translate="news-read-more">
+                                Читать далее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                        
+                        <div class="news-card">
+                            <div class="news-date">
+                                <i class="fas fa-calendar"></i>
+                                <span data-translate="news-3-date">5 Февраля 2026</span>
+                            </div>
+                            <h3 class="news-title" data-translate="news-3-title">Новые требования к медицинскому освидетельствованию</h3>
+                            <p class="news-preview" data-translate="news-3-preview">С 1 апреля 2026 года вступают в силу новые требования к медицинскому освидетельствованию...</p>
+                            <a href="#" class="news-link" data-translate="news-read-more">
+                                Читать далее <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Create Topic Modal -->
+    <div class="modal" id="create-topic-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-plus-circle"></i>
+                </div>
+                <h2 data-translate="modal-create-topic-title">Создать новую тему</h2>
+            </div>
+            <div class="modal-body">
+                <form class="topic-form" id="topic-form">
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-topic-title">Заголовок темы</label>
+                        <span class="required">*</span>
+                        <input type="text" class="form-input" data-translate-placeholder="placeholder-topic-title" placeholder="Кратко опишите вашу тему" id="topic-title" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-topic-category">Категория</label>
+                        <span class="required">*</span>
+                        <select class="form-input" id="topic-category" required>
+                            <option value="" data-translate="option-select-category">Выберите категорию</option>
+                            <option value="documents" data-translate="category-documents">Документы и легализация</option>
+                            <option value="work" data-translate="category-work">Работа и вакансии</option>
+                            <option value="housing" data-translate="category-housing">Жильё и аренда</option>
+                            <option value="education" data-translate="category-education">Обучение и курсы</option>
+                            <option value="legal" data-translate="category-legal">Юридические вопросы</option>
+                            <option value="general" data-translate="category-general">Общие вопросы</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-topic-forum">Форум</label>
+                        <select class="form-input" id="topic-forum">
+                            <option value="general" data-translate="forum-general">Общий форум</option>
+                            <option value="uz" data-translate="forum-uz">Узбекистан</option>
+                            <option value="tg" data-translate="forum-tg">Таджикистан</option>
+                            <option value="kg" data-translate="forum-kg">Кыргызстан</option>
+                            <option value="az" data-translate="forum-az">Азербайджан</option>
+                            <option value="mn" data-translate="forum-mn">Монголия</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-topic-content">Текст сообщения</label>
+                        <span class="required">*</span>
+                        <textarea class="form-input" rows="6" data-translate-placeholder="placeholder-topic-content" placeholder="Подробно опишите ваш вопрос или тему..." id="topic-content" required></textarea>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" data-translate="label-topic-tags">Теги (через запятую)</label>
+                        <input type="text" class="form-input" data-translate-placeholder="placeholder-topic-tags" placeholder="например: Москва, патент, работа" id="topic-tags">
+                    </div>
+                </form>
+                
+                <div class="payment-security">
+                    <i class="fas fa-shield-check"></i>
+                    <span data-translate="topic-moderation-text">Тема появится после модерации (обычно в течение 1 часа)</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-primary btn-full" id="modal-confirm">
+                    <i class="fas fa-paper-plane"></i>
+                    <span data-translate="btn-publish">Опубликовать</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/community.js"></script>
+</body>
+</html>

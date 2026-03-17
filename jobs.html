@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Поиск работы — MigrantHub">
+    <title data-translate="page-title-jobs">Поиск работы — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link active" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar Filters -->
+                <aside class="dashboard-sidebar">
+                    <div class="filter-card">
+                        <h3 class="filter-title">
+                            <i class="fas fa-filter"></i>
+                            <span data-translate="filter-title">Фильтры</span>
+                        </h3>
+                        
+                        <form id="job-filters" class="filter-form">
+                            <!-- Search -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-search">Поиск</label>
+                                <div class="search-wrapper">
+                                    <i class="fas fa-search search-icon"></i>
+                                    <input type="text" class="form-input" data-translate-placeholder="placeholder-search" placeholder="Должность или компания">
+                                </div>
+                            </div>
+                            
+                            <!-- Location -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-city">Город</label>
+                                <select class="form-input" id="filter-city">
+                                    <option value="" data-translate="option-all-cities">Все города</option>
+                                    <option value="moscow" data-translate="option-moscow">Москва</option>
+                                    <option value="spb" data-translate="option-spb">Санкт-Петербург</option>
+                                    <option value="kazan" data-translate="option-kazan">Казань</option>
+                                    <option value="ekb" data-translate="option-ekb">Екатеринбург</option>
+                                    <option value="novosib" data-translate="option-novosib">Новосибирск</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Salary -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-salary">Зарплата</label>
+                                <select class="form-input" id="filter-salary">
+                                    <option value="" data-translate="option-any-salary">Любая</option>
+                                    <option value="30000" data-translate="option-30k">от 30 000 ₽</option>
+                                    <option value="50000" data-translate="option-50k">от 50 000 ₽</option>
+                                    <option value="80000" data-translate="option-80k">от 80 000 ₽</option>
+                                    <option value="100000" data-translate="option-100k">от 100 000 ₽</option>
+                                </select>
+                            </div>
+                            
+                            <!-- Industry -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-industry">Сфера</label>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="construction">
+                                        <span data-translate="industry-construction">🏗️ Строительство</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="logistics">
+                                        <span data-translate="industry-logistics">🚚 Логистика</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="cleaning">
+                                        <span data-translate="industry-cleaning">🧹 ЖКХ/Клининг</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="production">
+                                        <span data-translate="industry-production">🏭 Производство</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="trade">
+                                        <span data-translate="industry-trade">🛒 Торговля</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="industry" value="food">
+                                        <span data-translate="industry-food">🍽️ Общепит</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Housing -->
+                            <div class="form-group">
+                                <label class="form-label" data-translate="label-conditions">Условия</label>
+                                <div class="checkbox-list">
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="housing" value="provided">
+                                        <span data-translate="condition-housing">🏠 Жильё предоставляется</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="housing" value="official">
+                                        <span data-translate="condition-official">📄 Официальное оформление</span>
+                                    </label>
+                                    <label class="checkbox-item">
+                                        <input type="checkbox" name="housing" value="verified">
+                                        <span data-translate="condition-verified">✅ Проверенный работодатель</span>
+                                    </label>
+                                </div>
+                            </div>
+                            
+                            <!-- Buttons -->
+                            <div class="filter-actions">
+                                <button type="submit" class="btn btn-primary btn-full">
+                                    <i class="fas fa-search"></i>
+                                    <span data-translate="btn-apply-filters">Применить</span>
+                                </button>
+                                <button type="reset" class="btn btn-outline btn-full">
+                                    <i class="fas fa-undo"></i>
+                                    <span data-translate="btn-reset">Сбросить</span>
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge">Premium</div>
+                        <h4 data-translate="promo-jobs-title">VIP-доступ к вакансиям</h4>
+                        <p data-translate="promo-jobs-desc">Первыми откликайтесь на лучшие предложения</p>
+                        <div class="promo-price">499 ₽/мес</div>
+                        <a href="payments.html" class="btn btn-primary btn-sm btn-full" data-translate="btn-connect">Подключить</a>
+                    </div>
+                </aside>
+
+                <!-- Jobs Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-jobs-title">Поиск работы</h1>
+                            <p data-translate="page-jobs-subtitle">Проверенные вакансии от работодателей</p>
+                        </div>
+                        <div class="page-header-actions">
+                            <div class="view-toggle">
+                                <button class="view-btn active" data-view="grid" aria-label="Вид сетка">
+                                    <i class="fas fa-th-large"></i>
+                                </button>
+                                <button class="view-btn" data-view="list" aria-label="Вид список">
+                                    <i class="fas fa-list"></i>
+                                </button>
+                            </div>
+                            <select class="sort-select" id="sort-jobs">
+                                <option value="newest" data-translate="sort-newest">Сначала новые</option>
+                                <option value="salary" data-translate="sort-salary">По зарплате</option>
+                                <option value="relevant" data-translate="sort-relevant">По релевантности</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Stats Bar -->
+                    <div class="jobs-stats">
+                        <span class="jobs-count">
+                            <span data-translate="found-jobs">Найдено</span>
+                            <strong id="jobs-count">127</strong>
+                            <span data-translate="vacancies">вакансий</span>
+                        </span>
+                        <div class="jobs-filters-active" id="active-filters">
+                            <!-- Active filters will be added here dynamically -->
+                        </div>
+                    </div>
+
+                    <!-- Jobs Grid -->
+                    <div class="jobs-grid" id="jobs-container">
+                        <!-- Job Card 1 -->
+                        <div class="job-card verified">
+                            <div class="job-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-1-title">Разнорабочий на стройку</h3>
+                                    <span class="job-salary" data-translate="job-1-salary">от 60 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">СтройМастер</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-1-rating">4.8 (124 отзыва)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-1-location">Москва</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-1-schedule">Полная занятость</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-home"></i>
+                                    <span data-translate="job-1-housing">Жильё предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-1-req-1">Опыт работы от 1 года</li>
+                                    <li data-translate="job-1-req-2">Физическая выносливость</li>
+                                    <li data-translate="job-1-req-3">Документы в порядке</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-1-ben-1">Официальное оформление</li>
+                                    <li data-translate="job-1-ben-2">Выплаты 2 раза в месяц</li>
+                                    <li data-translate="job-1-ben-3">Общежитие бесплатно</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-1-date">Опубликовано: 2 часа назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Card 2 -->
+                        <div class="job-card verified">
+                            <div class="job-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-2-title">Грузчик на склад</h3>
+                                    <span class="job-salary" data-translate="job-2-salary">от 50 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">ЛогистикПром</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-2-rating">4.6 (89 отзывов)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-2-location">Санкт-Петербург</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-2-schedule">Сменный график</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-home"></i>
+                                    <span data-translate="job-2-housing">Жильё предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-2-req-1">Без опыта</li>
+                                    <li data-translate="job-2-req-2">Ответственность</li>
+                                    <li data-translate="job-2-req-3">Патент</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-2-ben-1">Еженедельные выплаты</li>
+                                    <li data-translate="job-2-ben-2">Питание за счёт компании</li>
+                                    <li data-translate="job-2-ben-3">ДМС после 3 месяцев</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-2-date">Опубликовано: 5 часов назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Card 3 -->
+                        <div class="job-card verified">
+                            <div class="job-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-3-title">Уборщик помещений</h3>
+                                    <span class="job-salary" data-translate="job-3-salary">от 40 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">КлинингСервис</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-3-rating">4.5 (56 отзывов)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-3-location">Москва</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-3-schedule">Неполный день</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-home"></i>
+                                    <span data-translate="job-3-housing">Жильё не предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-3-req-1">Без опыта</li>
+                                    <li data-translate="job-3-req-2">Аккуратность</li>
+                                    <li data-translate="job-3-req-3">Документы в порядке</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-3-ben-1">Гибкий график</li>
+                                    <li data-translate="job-3-ben-2">Выплаты без задержек</li>
+                                    <li data-translate="job-3-ben-3">Инвентарь предоставляется</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-3-date">Опубликовано: 1 день назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Card 4 -->
+                        <div class="job-card">
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-4-title">Повар на кухню</h3>
+                                    <span class="job-salary" data-translate="job-4-salary">от 55 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">Ресторан "Восток"</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-4-rating">4.3 (32 отзыва)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-4-location">Казань</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-4-schedule">Полный день</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-home"></i>
+                                    <span data-translate="job-4-housing">Жильё предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-4-req-1">Опыт от 2 лет</li>
+                                    <li data-translate="job-4-req-2">Знание восточной кухни</li>
+                                    <li data-translate="job-4-req-3">Медицинская книжка</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-4-ben-1">Бесплатное питание</li>
+                                    <li data-translate="job-4-ben-2">Проживание</li>
+                                    <li data-translate="job-4-ben-3">Чаевые</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-4-date">Опубликовано: 2 дня назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Card 5 -->
+                        <div class="job-card verified">
+                            <div class="job-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-5-title">Водитель-курьер</h3>
+                                    <span class="job-salary" data-translate="job-5-salary">от 70 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">Доставка24</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-5-rating">4.7 (201 отзыв)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-5-location">Москва</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-5-schedule">Гибкий график</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-car"></i>
+                                    <span data-translate="job-5-housing">Авто предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-5-req-1">Права категории B</li>
+                                    <li data-translate="job-5-req-2">Опыт вождения от 3 лет</li>
+                                    <li data-translate="job-5-req-3">Знание города</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-5-ben-1">Ежедневные выплаты</li>
+                                    <li data-translate="job-5-ben-2">Топливо за счёт компании</li>
+                                    <li data-translate="job-5-ben-3">Бонусы за выполнение плана</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-5-date">Опубликовано: 3 дня назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Job Card 6 -->
+                        <div class="job-card verified">
+                            <div class="job-badge">
+                                <i class="fas fa-check-circle"></i>
+                                <span data-translate="badge-verified">Проверено</span>
+                            </div>
+                            <div class="job-header">
+                                <div class="job-title-group">
+                                    <h3 class="job-title" data-translate="job-6-title">Фасовщик на производство</h3>
+                                    <span class="job-salary" data-translate="job-6-salary">от 45 000 ₽</span>
+                                </div>
+                            </div>
+                            <div class="job-company">
+                                <div class="company-info">
+                                    <span class="company-name">ПищеПром</span>
+                                    <span class="company-rating">
+                                        <i class="fas fa-star"></i>
+                                        <span data-translate="job-6-rating">4.4 (78 отзывов)</span>
+                                    </span>
+                                </div>
+                            </div>
+                            <div class="job-details">
+                                <span class="job-detail">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                    <span data-translate="job-6-location">Екатеринбург</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-clock"></i>
+                                    <span data-translate="job-6-schedule">Сменный график</span>
+                                </span>
+                                <span class="job-detail">
+                                    <i class="fas fa-home"></i>
+                                    <span data-translate="job-6-housing">Жильё предоставляется</span>
+                                </span>
+                            </div>
+                            <div class="job-requirements">
+                                <h4 data-translate="label-requirements">Требования:</h4>
+                                <ul>
+                                    <li data-translate="job-6-req-1">Без опыта</li>
+                                    <li data-translate="job-6-req-2">Внимательность</li>
+                                    <li data-translate="job-6-req-3">Санитарная книжка</li>
+                                </ul>
+                            </div>
+                            <div class="job-benefits">
+                                <h4 data-translate="label-benefits">Условия:</h4>
+                                <ul>
+                                    <li data-translate="job-6-ben-1">Официальное трудоустройство</li>
+                                    <li data-translate="job-6-ben-2">Премии</li>
+                                    <li data-translate="job-6-ben-3">Карьерный рост</li>
+                                </ul>
+                            </div>
+                            <div class="job-footer">
+                                <span class="job-date" data-translate="job-6-date">Опубликовано: 4 дня назад</span>
+                                <div class="job-actions">
+                                    <button class="btn btn-primary btn-sm btn-apply">
+                                        <i class="fas fa-paper-plane"></i>
+                                        <span data-translate="btn-apply">Откликнуться</span>
+                                    </button>
+                                    <button class="btn btn-outline btn-sm btn-save">
+                                        <i class="fas fa-bookmark"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Pagination -->
+                    <div class="pagination">
+                        <button class="page-btn">
+                            <i class="fas fa-chevron-left"></i>
+                            <span data-translate="btn-back">Назад</span>
+                        </button>
+                        <button class="page-btn active">1</button>
+                        <button class="page-btn">2</button>
+                        <button class="page-btn">3</button>
+                        <button class="page-btn">...</button>
+                        <button class="page-btn">12</button>
+                        <button class="page-btn">
+                            <span data-translate="btn-forward">Вперёд</span>
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/jobs.js"></script>
+</body>
+</html>

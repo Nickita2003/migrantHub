@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Личный кабинет MigrantHub">
+    <title data-translate="page-title-dashboard">Личный кабинет — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link active" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-applications">0</span>
+                                <span class="stat-label" data-translate="stat-applications">Откликов</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-views">0</span>
+                                <span class="stat-label" data-translate="stat-views">Просмотров</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item active">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="jobs.html" class="nav-item">
+                            <i class="fas fa-briefcase"></i>
+                            <span data-translate="nav-jobs">Вакансии</span>
+                        </a>
+                        <a href="housing.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-housing">Жильё</span>
+                        </a>
+                        <a href="courses.html" class="nav-item">
+                            <i class="fas fa-graduation-cap"></i>
+                            <span data-translate="nav-courses">Курсы</span>
+                        </a>
+                        <a href="legal.html" class="nav-item">
+                            <i class="fas fa-balance-scale"></i>
+                            <span data-translate="nav-legal">Юрист</span>
+                        </a>
+                        <a href="community.html" class="nav-item">
+                            <i class="fas fa-users"></i>
+                            <span data-translate="nav-community">Сообщество</span>
+                        </a>
+                        <a href="payments.html" class="nav-item">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                    
+                    <div class="sidebar-promo">
+                        <div class="promo-badge" data-translate="promo-badge">Premium</div>
+                        <h4 data-translate="promo-title">Пакет «Быстрый старт»</h4>
+                        <p data-translate="promo-desc">Приоритетная поддержка и проверка документов</p>
+                        <div class="promo-price">2 990 ₽</div>
+                        <a href="payments.html" class="btn btn-primary btn-sm btn-full" data-translate="btn-buy">Купить</a>
+                    </div>
+                </aside>
+
+                <!-- Main Content Area -->
+                <section class="dashboard-content">
+                    <!-- Welcome Banner -->
+                    <div class="welcome-banner">
+                        <div class="welcome-content">
+                            <h1 data-translate="welcome-title">Добро пожаловать в MigrantHub!</h1>
+                            <p data-translate="welcome-subtitle">Здесь вы можете найти работу, жильё и получить юридическую поддержку</p>
+                        </div>
+                        <div class="welcome-illustration">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                    </div>
+
+                    <!-- Quick Stats -->
+                    <div class="dashboard-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-blue">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-job-applications">0</span>
+                                <span class="stat-label" data-translate="stat-job-applications">Откликов на вакансии</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-green">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-housing-views">0</span>
+                                <span class="stat-label" data-translate="stat-housing-views">Просмотров жилья</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-purple">
+                                <i class="fas fa-comments"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-messages">0</span>
+                                <span class="stat-label" data-translate="stat-messages">Сообщений</span>
+                            </div>
+                        </div>
+                        
+                        <div class="stat-card">
+                            <div class="stat-icon stat-icon-orange">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="stat-info">
+                                <span class="stat-value" id="stat-documents">0</span>
+                                <span class="stat-label" data-translate="stat-documents">Документов</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Quick Actions -->
+                    <div class="section-header">
+                        <h2 data-translate="quick-actions-title">Быстрые действия</h2>
+                        <p data-translate="quick-actions-subtitle">Начните с самого важного</p>
+                    </div>
+                    
+                    <div class="quick-actions">
+                        <a href="jobs.html" class="action-card">
+                            <div class="action-icon action-icon-blue">
+                                <i class="fas fa-briefcase"></i>
+                            </div>
+                            <h3 data-translate="action-find-job">Найти работу</h3>
+                            <p data-translate="action-find-job-desc">Проверенные вакансии</p>
+                        </a>
+                        
+                        <a href="housing.html" class="action-card">
+                            <div class="action-icon action-icon-green">
+                                <i class="fas fa-home"></i>
+                            </div>
+                            <h3 data-translate="action-find-housing">Найти жильё</h3>
+                            <p data-translate="action-find-housing-desc">Безопасная аренда</p>
+                        </a>
+                        
+                        <a href="courses.html" class="action-card">
+                            <div class="action-icon action-icon-purple">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <h3 data-translate="action-learn-language">Изучать язык</h3>
+                            <p data-translate="action-learn-language-desc">Курсы русского</p>
+                        </a>
+                        
+                        <a href="legal.html" class="action-card">
+                            <div class="action-icon action-icon-orange">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <h3 data-translate="action-legal-help">Помощь юриста</h3>
+                            <p data-translate="action-legal-help-desc">Консультации 24/7</p>
+                        </a>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="section-header">
+                        <h2 data-translate="activity-title">Последняя активность</h2>
+                        <a href="#" class="view-all" data-translate="view-all">Все уведомления <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                    
+                    <div class="activity-feed" id="activity-feed">
+                        <div class="activity-item">
+                            <div class="activity-icon activity-icon-blue">
+                                <i class="fas fa-user-plus"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4 data-translate="activity-account-created">Аккаунт создан</h4>
+                                <p data-translate="activity-account-created-desc">Добро пожаловать в MigrantHub! Заполните профиль для начала.</p>
+                                <span class="activity-time" data-translate="time-today">Сегодня</span>
+                            </div>
+                        </div>
+                        
+                        <div class="activity-item">
+                            <div class="activity-icon activity-icon-green">
+                                <i class="fas fa-clipboard-check"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4 data-translate="activity-documents-pending">Заполните документы</h4>
+                                <p data-translate="activity-documents-pending-desc">Загрузите документы для верификации аккаунта</p>
+                                <span class="activity-time" data-translate="time-pending">Ожидает действия</span>
+                            </div>
+                            <a href="profile.html" class="btn btn-sm btn-outline" data-translate="btn-fill">Заполнить</a>
+                        </div>
+                    </div>
+
+                    <!-- Recommended Services -->
+                    <div class="section-header">
+                        <h2 data-translate="recommended-services-title">Рекомендуемые сервисы</h2>
+                        <p data-translate="recommended-services-subtitle">Подобрано специально для вас</p>
+                    </div>
+                    
+                    <div class="services-grid">
+                        <div class="service-card">
+                            <div class="service-badge" data-translate="service-badge-popular">Популярное</div>
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <h3 data-translate="service-patent-title">Оформление патента</h3>
+                            <p data-translate="service-patent-desc">Помощь с документами для получения патента</p>
+                            <div class="service-price" data-translate="service-patent-price">от 5 000 ₽</div>
+                            <a href="legal.html" class="btn btn-primary btn-sm" data-translate="btn-order">Заказать</a>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <h3 data-translate="service-course-title">Курс русского A1</h3>
+                            <p data-translate="service-course-desc">Базовый уровень для повседневного общения</p>
+                            <div class="service-price" data-translate="service-course-price">Бесплатно</div>
+                            <a href="courses.html" class="btn btn-outline btn-sm" data-translate="btn-start">Начать</a>
+                        </div>
+                        
+                        <div class="service-card">
+                            <div class="service-icon-wrapper">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <h3 data-translate="service-map-title">Карта услуг</h3>
+                            <p data-translate="service-map-desc">МФЦ, больницы, банки рядом с вами</p>
+                            <div class="service-price" data-translate="service-map-price">Бесплатно</div>
+                            <a href="#" class="btn btn-outline btn-sm" data-translate="btn-open">Открыть</a>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

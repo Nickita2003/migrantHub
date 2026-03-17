@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Платежи и подписки — MigrantHub">
+    <title data-translate="page-title-payments">Платежи — MigrantHub</title>
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="assets/logo.jpg">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=PT+Sans+Caption:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="dashboard-page">
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-globe"></i>
+                </div>
+                <span class="logo-text">MigrantHub</span>
+            </a>
+            
+            <nav class="nav-menu" id="nav-menu">
+                <a href="dashboard.html" class="nav-link" data-translate="nav-dashboard">Кабинет</a>
+                <a href="jobs.html" class="nav-link" data-translate="nav-jobs">Вакансии</a>
+                <a href="housing.html" class="nav-link" data-translate="nav-housing">Жильё</a>
+                <a href="courses.html" class="nav-link" data-translate="nav-courses">Курсы</a>
+                <a href="legal.html" class="nav-link" data-translate="nav-legal">Юрист</a>
+            </nav>
+            
+            <div class="header-actions">
+                <div class="user-mini-profile">
+                    <div class="user-avatar">👤</div>
+                    <span class="user-name" id="header-user-name" data-translate="user-guest">Гость</span>
+                </div>
+                <a href="login.html" class="btn btn-outline btn-sm" id="logout-btn" data-translate="btn-logout">Выйти</a>
+                
+                <button class="mobile-menu-toggle" id="mobile-menu-toggle" aria-label="Меню">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="dashboard-main">
+        <div class="container">
+            <div class="dashboard-grid">
+                <!-- Sidebar -->
+                <aside class="dashboard-sidebar">
+                    <div class="profile-card">
+                        <div class="profile-avatar-large">👤</div>
+                        <h3 class="profile-name" id="profile-name" data-translate="user-guest">Имя пользователя</h3>
+                        <p class="profile-phone" id="profile-phone">+7 (___) ___-__-__</p>
+                        <span class="profile-badge" id="profile-role" data-translate="role-migrant">Мигрант</span>
+                        
+                        <div class="profile-stats">
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-purchases">0</span>
+                                <span class="stat-label" data-translate="stat-purchases">Покупок</span>
+                            </div>
+                            <div class="profile-stat">
+                                <span class="stat-num" id="stat-spent">0 ₽</span>
+                                <span class="stat-label" data-translate="stat-spent">Потрачено</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <nav class="sidebar-nav">
+                        <a href="dashboard.html" class="nav-item">
+                            <i class="fas fa-home"></i>
+                            <span data-translate="nav-home">Главная</span>
+                        </a>
+                        <a href="profile.html" class="nav-item">
+                            <i class="fas fa-user"></i>
+                            <span data-translate="nav-profile">Профиль</span>
+                        </a>
+                        <a href="payments.html" class="nav-item active">
+                            <i class="fas fa-credit-card"></i>
+                            <span data-translate="nav-payments">Платежи</span>
+                        </a>
+                        <a href="settings.html" class="nav-item">
+                            <i class="fas fa-cog"></i>
+                            <span data-translate="nav-settings">Настройки</span>
+                        </a>
+                        <a href="login.html" class="nav-item nav-item-danger" id="logout-btn-sidebar">
+                            <i class="fas fa-sign-out-alt"></i>
+                            <span data-translate="btn-logout">Выйти</span>
+                        </a>
+                    </nav>
+                </aside>
+
+                <!-- Payments Content -->
+                <section class="dashboard-content">
+                    <!-- Page Header -->
+                    <div class="page-header">
+                        <div class="page-header-content">
+                            <h1 data-translate="page-payments-title">Платежи и подписки</h1>
+                            <p data-translate="page-payments-subtitle">Управление услугами и история транзакций</p>
+                        </div>
+                    </div>
+
+                    <!-- Payment Methods -->
+                    <div class="section-header">
+                        <h2 data-translate="payment-methods-title">Способы оплаты</h2>
+                        <p data-translate="payment-methods-subtitle">Выберите удобный способ оплаты</p>
+                    </div>
+                    
+                    <div class="payment-methods-grid">
+                        <div class="payment-method-card">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-credit-card"></i>
+                            </div>
+                            <h3 data-translate="method-card-title">Банковская карта</h3>
+                            <p data-translate="method-card-desc">Visa, Mastercard, МИР</p>
+                            <div class="payment-method-status">
+                                <span class="status-badge status-active" data-translate="status-connected">✓ Подключено</span>
+                            </div>
+                            <button class="btn btn-outline btn-sm" data-translate="btn-change">Изменить</button>
+                        </div>
+                        
+                        <div class="payment-method-card">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <h3 data-translate="method-sbp-title">СБП</h3>
+                            <p data-translate="method-sbp-desc">Система быстрых платежей</p>
+                            <div class="payment-method-status">
+                                <span class="status-badge status-active" data-translate="status-connected">✓ Подключено</span>
+                            </div>
+                            <button class="btn btn-outline btn-sm" data-translate="btn-change">Изменить</button>
+                        </div>
+                        
+                        <div class="payment-method-card">
+                            <div class="payment-method-icon">
+                                <i class="fas fa-wallet"></i>
+                            </div>
+                            <h3 data-translate="method-yoomoney-title">ЮMoney</h3>
+                            <p data-translate="method-yoomoney-desc">Электронный кошелёк</p>
+                            <div class="payment-method-status">
+                                <span class="status-badge status-inactive" data-translate="status-not-connected">○ Не подключено</span>
+                            </div>
+                            <button class="btn btn-primary btn-sm" data-translate="btn-connect">Подключить</button>
+                        </div>
+                    </div>
+
+                    <!-- Subscription Plans -->
+                    <div class="section-header">
+                        <h2 data-translate="subscription-plans-title">Пакеты услуг</h2>
+                        <p data-translate="subscription-plans-subtitle">Выберите подходящий пакет для ваших задач</p>
+                    </div>
+                    
+                    <div class="subscription-plans">
+                        <!-- Plan 1: Basic -->
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <h3 class="plan-title" data-translate="plan-basic-title">Базовый</h3>
+                                <p class="plan-subtitle" data-translate="plan-basic-subtitle">Для начала работы</p>
+                            </div>
+                            <div class="plan-price">
+                                <span class="price-value" data-translate="plan-basic-price">Бесплатно</span>
+                                <span class="price-period" data-translate="plan-basic-period">навсегда</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-basic-feature-1">Поиск вакансий</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-basic-feature-2">Поиск жилья</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-basic-feature-3">Базовая поддержка</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-basic-feature-4">Доступ к сообществу</span></li>
+                                <li class="plan-feature-disabled"><i class="fas fa-times"></i> <span data-translate="plan-basic-feature-5">Приоритетная поддержка</span></li>
+                                <li class="plan-feature-disabled"><i class="fas fa-times"></i> <span data-translate="plan-basic-feature-6">Проверка документов</span></li>
+                                <li class="plan-feature-disabled"><i class="fas fa-times"></i> <span data-translate="plan-basic-feature-7">Доступ к закрытым вакансиям</span></li>
+                            </ul>
+                            <button class="btn btn-outline btn-full" disabled data-translate="plan-basic-btn">
+                                <i class="fas fa-check"></i>
+                                Активен
+                            </button>
+                        </div>
+                        
+                        <!-- Plan 2: Quick Start (Popular) -->
+                        <div class="plan-card popular">
+                            <div class="plan-badge" data-translate="plan-popular-badge">Популярный</div>
+                            <div class="plan-header">
+                                <h3 class="plan-title" data-translate="plan-quick-title">Быстрый старт</h3>
+                                <p class="plan-subtitle" data-translate="plan-quick-subtitle">Для быстрой адаптации</p>
+                            </div>
+                            <div class="plan-price">
+                                <span class="price-value">2 990 ₽</span>
+                                <span class="price-period" data-translate="plan-quick-period">единоразово</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-1">Всё из Базового</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-2">Приоритетная поддержка</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-3">Проверка документов</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-4">Доступ к закрытым вакансиям</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-5">Консультация юриста (1 час)</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-quick-feature-6">Помощь с регистрацией</span></li>
+                                <li class="plan-feature-disabled"><i class="fas fa-times"></i> <span data-translate="plan-quick-feature-7">Персональный менеджер</span></li>
+                            </ul>
+                            <button class="btn btn-primary btn-full btn-buy-plan" data-plan="quick_start" data-price="2990">
+                                <i class="fas fa-rocket"></i>
+                                <span data-translate="plan-quick-btn">Купить</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Plan 3: Settle in City -->
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <h3 class="plan-title" data-translate="plan-settle-title">Закрепиться в городе</h3>
+                                <p class="plan-subtitle" data-translate="plan-settle-subtitle">Полное сопровождение</p>
+                            </div>
+                            <div class="plan-price">
+                                <span class="price-value">9 990 ₽</span>
+                                <span class="price-period" data-translate="plan-settle-period">единоразово</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-1">Всё из «Быстрый старт»</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-2">Поиск жилья с проверкой</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-3">Помощь с регистрацией</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-4">3 консультации юриста</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-5">Курс русского A2</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-6">Персональный менеджер</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-settle-feature-7">Гарантия поддержки 30 дней</span></li>
+                            </ul>
+                            <button class="btn btn-outline btn-full btn-buy-plan" data-plan="settle_city" data-price="9990">
+                                <i class="fas fa-star"></i>
+                                <span data-translate="plan-settle-btn">Купить</span>
+                            </button>
+                        </div>
+                        
+                        <!-- Plan 4: Premium Monthly -->
+                        <div class="plan-card">
+                            <div class="plan-header">
+                                <h3 class="plan-title" data-translate="plan-premium-title">Premium Подписка</h3>
+                                <p class="plan-subtitle" data-translate="plan-premium-subtitle">Ежемесячный доступ</p>
+                            </div>
+                            <div class="plan-price">
+                                <span class="price-value">990 ₽</span>
+                                <span class="price-period" data-translate="plan-premium-period">в месяц</span>
+                            </div>
+                            <ul class="plan-features">
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-1">Безлимитный доступ ко всем сервисам</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-2">Приоритетная поддержка 24/7</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-3">Скидки на курсы до 30%</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-4">Ранний доступ к вакансиям</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-5">Отмена в любой момент</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-6">VIP-статус в сообществе</span></li>
+                                <li><i class="fas fa-check"></i> <span data-translate="plan-premium-feature-7">Эксклюзивные материалы</span></li>
+                            </ul>
+                            <button class="btn btn-outline btn-full btn-buy-plan" data-plan="premium_monthly" data-price="990">
+                                <i class="fas fa-crown"></i>
+                                <span data-translate="plan-premium-btn">Подписаться</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Additional Services -->
+                    <div class="section-header">
+                        <h2 data-translate="additional-services-title">Дополнительные услуги</h2>
+                        <p data-translate="additional-services-subtitle">Оплатите отдельные услуги по мере необходимости</p>
+                    </div>
+                    
+                    <div class="additional-services">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-file-contract"></i>
+                            </div>
+                            <div class="service-info">
+                                <h4 data-translate="service-patent-title">Оформление патента</h4>
+                                <p data-translate="service-patent-desc">Помощь с документами для получения патента</p>
+                            </div>
+                            <div class="service-price" data-translate="service-patent-price">от 5 000 ₽</div>
+                            <button class="btn btn-outline btn-sm btn-buy-service" data-service="patent" data-price="5000" data-translate="btn-order">Заказать</button>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-language"></i>
+                            </div>
+                            <div class="service-info">
+                                <h4 data-translate="service-course-title">Курс русского A1</h4>
+                                <p data-translate="service-course-desc">Базовый уровень для повседневного общения</p>
+                            </div>
+                            <div class="service-price" data-translate="service-course-price">Бесплатно</div>
+                            <button class="btn btn-outline btn-sm btn-buy-service" data-service="course_a1" data-price="0" data-translate="btn-start">Начать</button>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="service-info">
+                                <h4 data-translate="service-lawyer-title">Консультация юриста</h4>
+                                <p data-translate="service-lawyer-desc">Онлайн-консультация с миграционным юристом (1 час)</p>
+                            </div>
+                            <div class="service-price" data-translate="service-lawyer-price">1 500 ₽</div>
+                            <button class="btn btn-outline btn-sm btn-buy-service" data-service="lawyer_consult" data-price="1500" data-translate="btn-book">Записаться</button>
+                        </div>
+                        
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="service-info">
+                                <h4 data-translate="service-video-title">Видеоконсультация</h4>
+                                <p data-translate="service-video-desc">Видеовстреча с юристом (1 час)</p>
+                            </div>
+                            <div class="service-price" data-translate="service-video-price">2 500 ₽</div>
+                            <button class="btn btn-outline btn-sm btn-buy-service" data-service="video_consult" data-price="2500" data-translate="btn-book">Записаться</button>
+                        </div>
+                    </div>
+
+                    <!-- Payment History -->
+                    <div class="section-header">
+                        <h2 data-translate="payment-history-title">История платежей</h2>
+                        <a href="#" class="view-all" data-translate="view-all-transactions">
+                            Все транзакции <i class="fas fa-arrow-right"></i>
+                        </a>
+                    </div>
+                    
+                    <div class="payment-history">
+                        <table class="history-table">
+                            <thead>
+                                <tr>
+                                    <th data-translate="table-date">Дата</th>
+                                    <th data-translate="table-service">Услуга</th>
+                                    <th data-translate="table-amount">Сумма</th>
+                                    <th data-translate="table-status">Статус</th>
+                                    <th data-translate="table-receipt">Чек</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td>01.02.2026</td>
+                                    <td data-translate="history-1-service">Пакет «Быстрый старт»</td>
+                                    <td>2 990 ₽</td>
+                                    <td><span class="status-badge status-success" data-translate="status-paid">✓ Оплачено</span></td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>15.01.2026</td>
+                                    <td data-translate="history-2-service">Консультация юриста</td>
+                                    <td>1 500 ₽</td>
+                                    <td><span class="status-badge status-success" data-translate="status-paid">✓ Оплачено</span></td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                                <tr>
+                                    <td>10.01.2026</td>
+                                    <td data-translate="history-3-service">Premium Подписка (январь)</td>
+                                    <td>990 ₽</td>
+                                    <td><span class="status-badge status-success" data-translate="status-paid">✓ Оплачено</span></td>
+                                    <td><button class="btn btn-sm btn-outline"><i class="fas fa-download"></i></button></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <!-- Billing Info -->
+                    <div class="section-header">
+                        <h2 data-translate="billing-info-title">Платёжная информация</h2>
+                    </div>
+                    
+                    <div class="billing-info">
+                        <div class="billing-card">
+                            <div class="billing-header">
+                                <h4 data-translate="billing-balance-title">Текущий баланс</h4>
+                                <span class="balance-amount">0 ₽</span>
+                            </div>
+                            <p data-translate="billing-balance-desc">Пополните баланс для быстрых покупок</p>
+                            <button class="btn btn-primary btn-sm" data-translate="btn-top-up">
+                                <i class="fas fa-plus"></i>
+                                Пополнить
+                            </button>
+                        </div>
+                        
+                        <div class="billing-card">
+                            <div class="billing-header">
+                                <h4 data-translate="billing-subscriptions-title">Активные подписки</h4>
+                                <span class="balance-amount">0</span>
+                            </div>
+                            <p data-translate="billing-subscriptions-desc">У вас нет активных подписок</p>
+                            <a href="#subscription-plans" class="btn btn-outline btn-sm" data-translate="btn-choose">
+                                <i class="fas fa-arrow-right"></i>
+                                Выбрать
+                            </a>
+                        </div>
+                        
+                        <div class="billing-card">
+                            <div class="billing-header">
+                                <h4 data-translate="billing-next-payment-title">Следующий платеж</h4>
+                                <span class="balance-amount">—</span>
+                            </div>
+                            <p data-translate="billing-next-payment-desc">Нет запланированных платежей</p>
+                            <button class="btn btn-outline btn-sm" disabled data-translate="btn-waiting">
+                                <i class="fas fa-clock"></i>
+                                Ожидание
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </div>
+    </main>
+
+    <!-- Payment Modal -->
+    <div class="modal" id="payment-modal">
+        <div class="modal-content">
+            <button class="modal-close" id="modal-close">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon">
+                    <i class="fas fa-credit-card"></i>
+                </div>
+                <h2 data-translate="modal-payment-title">Оплата услуги</h2>
+            </div>
+            <div class="modal-body">
+                <div class="payment-summary">
+                    <div class="summary-row">
+                        <span data-translate="summary-service">Услуга:</span>
+                        <span id="modal-service-name">—</span>
+                    </div>
+                    <div class="summary-row">
+                        <span data-translate="summary-price">Стоимость:</span>
+                        <span id="modal-service-amount" class="summary-amount">0 ₽</span>
+                    </div>
+                </div>
+                
+                <div class="payment-methods-select">
+                    <h4 data-translate="select-payment-method">Выберите способ оплаты</h4>
+                    <div class="payment-options">
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="card" checked>
+                            <div class="option-card">
+                                <i class="fas fa-credit-card"></i>
+                                <span data-translate="payment-method-card">Банковская карта</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="sbp">
+                            <div class="option-card">
+                                <i class="fas fa-qrcode"></i>
+                                <span data-translate="payment-method-sbp">СБП</span>
+                            </div>
+                        </label>
+                        <label class="payment-option">
+                            <input type="radio" name="payment-method" value="yoomoney">
+                            <div class="option-card">
+                                <i class="fas fa-wallet"></i>
+                                <span data-translate="payment-method-yoomoney">ЮMoney</span>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="payment-security">
+                    <i class="fas fa-shield-check"></i>
+                    <span data-translate="payment-security-text">Платёж защищён SSL-шифрованием</span>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline btn-full" id="modal-cancel" data-translate="btn-cancel">Отмена</button>
+                <button class="btn btn-primary btn-full" id="modal-confirm">
+                    <i class="fas fa-lock"></i>
+                    <span data-translate="btn-pay">Оплатить</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p class="copyright">© 2026 MigrantHub. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/payments.js"></script>
+</body>
+</html>
